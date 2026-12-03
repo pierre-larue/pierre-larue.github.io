@@ -203,6 +203,106 @@
       transform: translateY(-2px);
     }
 
+    body.publication-expanded { overflow: hidden; }
+
+    body.publication-expanded::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 19;
+      background: rgba(4, 8, 16, .78);
+      backdrop-filter: blur(5px);
+    }
+
+    .publication.expandable-publication {
+      cursor: zoom-in;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .publication.expandable-publication:not(.is-expanded) .journal,
+    .publication.expandable-publication:not(.is-expanded) .description,
+    .publication.expandable-publication:not(.is-expanded) .abstract-heading,
+    .publication.expandable-publication:not(.is-expanded) .keywords {
+      display: none;
+    }
+
+    .publication.coauthored-publication:not(.is-expanded) .authors {
+      display: none;
+    }
+
+    .publication.coauthored-publication.is-expanded .authors-preview {
+      display: none;
+    }
+
+    .publication.coauthored-publication:not(.is-expanded) {
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 12px;
+      margin-block: -3px;
+      padding: 13px 20px;
+    }
+
+    .publication.coauthored-publication:not(.is-expanded) .pub-type {
+      display: none;
+    }
+
+    .coauthored-publication:not(.is-expanded) .pub-content h3 {
+      margin-bottom: 3px;
+      font-size: 1.08rem;
+    }
+
+    .authors-preview {
+      margin: 0;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.4;
+    }
+
+    .citation-preview {
+      color: var(--muted);
+    }
+
+    .abstract-heading {
+      margin: 20px 0 8px;
+      color: var(--accent);
+      font-size: 1.15rem;
+      font-weight: 650;
+      text-align: center;
+    }
+
+    .expandable-publication .description strong {
+      color: var(--ink);
+    }
+
+    .publication.expandable-publication.is-expanded {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      z-index: 20;
+      width: min(1000px, calc(100vw - 32px));
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      transform-origin: center;
+      transform: translate(-50%, -50%);
+      animation: publication-zoom-in .24s ease-out both;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+      cursor: zoom-out;
+    }
+
+    @keyframes publication-zoom-in {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.94);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    .publication.expandable-publication.is-expanded:hover {
+      transform: translate(-50%, -50%);
+    }
+
     .pub-meta {
       display: flex;
       flex-direction: column;
@@ -373,6 +473,11 @@
         gap: 13px;
         padding: 24px 22px;
       }
+      .publication.coauthored-publication:not(.is-expanded) {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 12px 18px;
+      }
       .pub-meta {
         flex-direction: row;
         align-items: center;
@@ -389,6 +494,7 @@
       .links { gap: 9px 12px; }
       .links a { font-size: .73rem; }
       .publication { padding: 21px 18px; }
+      .publication.coauthored-publication:not(.is-expanded) { padding: 11px 15px; }
       .pub-actions { gap: 12px; }
     }
   </style>
@@ -412,7 +518,7 @@
   <section class="page-intro">
     <div class="wrap">
       <p class="eyebrow"><span data-en>Scientific work</span><span data-fr>Travaux scientifiques</span></p>
-      <h1><span data-en>Selected <em>publications.</em></span><span data-fr>Publications <em>sélectionnées.</em></span></h1>
+      <h1><span data-en>Publications</span><span data-fr>Publications</span></h1>
       <p class="intro-text">
         <span data-en>My research focuses on exoplanet detection around M dwarfs, with particular emphasis on radial-velocity measurements and the characterisation and mitigation of stellar activity.</span>
         <span data-fr>Mes recherches portent sur la détection d’exoplanètes autour des naines M, en particulier par la méthode des vitesses radiales, ainsi que sur la caractérisation et la correction de l’activité stellaire.</span>
@@ -421,7 +527,7 @@
   </section>
 
   <main class="wrap">
-      <!-- SELECTED CO-AUTHORED PUBLICATIONS -->
+      <!-- First AUTHORED PUBLICATIONS -->
       <div class="pub-group-heading">
         <h2><span data-en>First-author publications</span><span data-fr>Publications en premier auteur</span></h2>
       </div>
@@ -429,25 +535,42 @@
     <div class="publication-list">
 
       <!-- GL 581 PAPER -->
-      <article class="publication">
+      <article class="publication expandable-publication" id="gl581-publication" tabindex="0" aria-expanded="false">
         <div class="pub-meta">
           <span class="pub-year">2026</span>
           <span class="pub-type">Astronomy &amp; Astrophysics</span>
           <span class="status"><span data-en>Accepted</span><span data-fr>Accepté</span></span>
         </div>
         <div class="pub-content">
-          <h3>Revisiting Gl 581 with NIRPS and HARPS: Stellar activity investigation, updated orbital parameters, and improved planet detection limits</h3>
+          <h3><a href="Gl581_paper_Referee-4.pdf" target="_blank" rel="noopener">Revisiting Gl 581 with NIRPS and HARPS: Stellar activity investigation, updated orbital parameters, and improved planet detection limits</a></h3>
           <p class="authors"><strong>P. Larue</strong>, X. Delfosse, L. Mignon, N. Hara, L. Malo, T. Vandal, S. Udry, J.-B. Delisle, A. Suárez Mascareño, N. C. Santos, É. Artigau, F. Baron, S. C. Barros, B. Benneke, X. Bonfils, F. Bouchy, M. Bryan, B. L. Canto Martins, I. de Castro Leão, R. Cloutier, N. J. Cook, N. B. Cowan, E. Cristo, J. R. De Medeiros, R. Doyon, X. Dumusque, D. Ehrenreich, J. Gagné, J. I. González Hernández, D. Lafrenière, C. Lovis, C. Melo, C. Mordasini, N. Meunier, F. Pepe, R. Rebolo, J. Rowe, D. Ségransan, D. Valencia, G. Wade, K. Al Moulla, C. Cadieux, E. Delgado-Mena, T. Forveille, Y. G. C. Frensch, S. Grouffal, V. Krishnamurthy, R. de Lima Gomes, T. Monteiro, N. Nari, A. Osborn, L. Parc, A. K. Stefanov, B. N. Skinner, A. Srivastava, J. P. Wardenier, D. Weisserman.</p>
           <p class="journal"><span data-en>Astronomy &amp; Astrophysics · Accepted 3 November 2026 · In press</span><span data-fr>Astronomy &amp; Astrophysics · Accepté le 3 novembre 2026 · À paraître</span></p>
+          <h4 class="abstract-heading">Abstract</h4>
           <p class="description">
-            <span data-en>A joint analysis of NIRPS and HARPS observations of Gl 581, investigating stellar activity, revisiting the system’s orbital parameters and improving the detection limits for additional planets.</span>
+            <span data-en><strong>Context.</strong> Stellar activity is one of the main limitations to the detection of exoplanets through radial-velocity measurements, especially around M
+            dwarfs. The Gl 581 system provides a particularly illustrative example, as activity-induced signals have led to controversies regarding the existence
+            of several planets, including candidates located in the habitable zone.<br>
+            <strong>Aims.</strong> In this study, we revisited the Gl 581 system using simultaneous NIRPS and HARPS observations obtained at unprecedented cadence over
+            two observing seasons. Our objectives are to characterize the stellar activity of this emblematic M dwarf and to investigate potential chromatic
+            behaviors between the two instruments. By combining these new data with archival HARPS measurements, we refined the orbital parameters of
+            the three confirmed planets and established updated detection limits for additional companions.<br>
+            <strong>Methods.</strong> We used the Line-By-Line algorithm to derive precise radial velocities and associated activity indicators, including disc-averaged
+            temperature variations (dTemp). Chromospheric indicators in the visible are also compared. We modeled the joint NIRPS plus HARPS time series
+            using a multi-dimensional Gaussian process with a FENRIR kernel.<br>
+            <strong>Results.</strong> Our analysis reveals complex stellar-activity behaviour including a rarely reported anti-correlation between the Hα and Na i chromo-
+            spheric indicators. The activity appears to shift regimes between the two observation seasons, as suggested by changes in the correlations between
+            Ca ii and Na i, and between the visible and near-infrared dTemp indicators. The near-infrared dTemp robustly traces the stellar rotation and ef-
+            fectively constrains the Gaussian Processes, enabling the detection of all three known planets with the Guaranteed Time Observation (GTO) data
+            alone and pushing the detection limits for an additional habitable zone companion down to 0.8 and 1.4 M⊕at the inner and outer edges of the hab-
+            itable zone, respectively, when using the full dataset. Ultimately, only limited chromaticity is observed in radial velocities, with NIRPS appearing
+            slightly more sensitive to activity, as indicated by its more dispersed residuals compared to HARPS.</span>
             <span data-fr>Une analyse conjointe des observations de Gl 581 obtenues avec NIRPS et HARPS, consacrée à l’étude de l’activité stellaire, à la révision des paramètres orbitaux du système et à l’amélioration des limites de détection de planètes supplémentaires.</span>
           </p>
           <div class="keywords">
-            <span>Gl 581</span><span>NIRPS</span><span>HARPS</span><span>Planet detection limits</span>
+            <span>stars:activity</span><span>stars:low-mass</span><span>techniques: radial velocities</span><span>planets and satellites: detection</span>
           </div>
           <div class="pub-actions">
-            <a class="muted-link" href="mailto:"><span data-en>Manuscript available on request</span><span data-fr>Manuscrit disponible sur demande</span></a>
+            <a class="muted-link" href="Gl581_paper_Referee-4.pdf" target="_blank" rel="noopener"><span data-en>Preprint</span><span data-fr>Preprint</span></a>
           </div>
         </div>
       </article>
@@ -459,16 +582,13 @@
           <span class="pub-type"><span data-en>PhD thesis</span><span data-fr>Thèse de doctorat</span></span>
         </div>
         <div class="pub-content">
-          <h3>Search for exoplanets by radial velocity around active M dwarfs: chromaticity of the stellar activity signal and mitigation strategies</h3>
+          <h3><a href="https://theses.hal.science/search/index/?q=%22Pierre%20Larue%22" target="_blank" rel="noopener">Search for exoplanets by radial velocity around active M dwarfs: chromaticity of the stellar activity signal and mitigation strategies</a></h3>
           <p class="authors"><strong>Pierre Larue</strong></p>
           <p class="journal"><span data-en>Université Grenoble Alpes · Institut de Planétologie et d’Astrophysique de Grenoble (IPAG)</span><span data-fr>Université Grenoble Alpes · Institut de Planétologie et d’Astrophysique de Grenoble (IPAG)</span></p>
           <p class="description">
             <span data-en>Doctoral research on the impact of stellar activity on radial-velocity exoplanet searches around active M dwarfs, using high-resolution optical and near-infrared spectroscopy and developing strategies to characterise and mitigate activity signals.</span>
             <span data-fr>Travaux doctoraux consacrés à l’impact de l’activité stellaire sur la recherche d’exoplanètes par vitesses radiales autour de naines M actives, à partir de spectroscopie à haute résolution dans le visible et le proche infrarouge, et au développement de méthodes de caractérisation et de correction de ces signaux.</span>
           </p>
-          <div class="keywords">
-            <span>Radial velocities</span><span>M dwarfs</span><span>Stellar activity</span><span>Optical & NIR spectroscopy</span>
-          </div>
           <div class="pub-actions">
             <a href="https://theses.hal.science/search/index/?q=%22Pierre%20Larue%22" target="_blank" rel="noopener"><span data-en>Find thesis on HAL</span><span data-fr>Retrouver la thèse sur HAL</span></a>
           </div>
@@ -476,21 +596,25 @@
       </article>
 
       <!-- EV LAC PAPER -->
-      <article class="publication">
+      <article class="publication expandable-publication" id="evlac-publication" tabindex="0" aria-expanded="false">
         <div class="pub-meta">
           <span class="pub-year">2025</span>
           <span class="pub-type">Astronomy &amp; Astrophysics</span>
         </div>
         <div class="pub-content">
-          <h3>Chromaticity of stellar activity in radial velocities: Anti-correlated families of lines on the M dwarf EV Lac with SPIRou and SOPHIE</h3>
+          <h3><a href="https://doi.org/10.1051/0004-6361/202554963" target="_blank" rel="noopener">Chromaticity of stellar activity in radial velocities: Anti-correlated families of lines on the M dwarf EV Lac with SPIRou and SOPHIE</a></h3>
           <p class="authors"><strong>P. Larue</strong>, X. Delfosse, A. Carmona, N. Meunier, É. Artigau, S. Bellotti, P. Charpentier, C. Moutou, J.-F. Donati, I. Boisse, T. Forveille, L. Arnold, V. Bourrier, X. Bonfils, C. Cadieux, A. Chomez, N. Cook, P. Cortes Zuleta, P. Cristofari, R. Diaz, R. Doyon, S. Grouffal, N. Hara, N. Heidari, G. Hébrard, F. Kiefer, L. Mignon, A. Maurel, J. Morin, A. Petit, P. Petit, A. Santerne, N. Santos, D. Ségransan, J. Serrano Bell, H. G. Vivien.</p>
           <p class="journal">A&amp;A, 701, A216 (2025) · Published 17 September 2025 · DOI: 10.1051/0004-6361/202554963</p>
+          <h4 class="abstract-heading">Abstract</h4>
           <p class="description">
-            <span data-en>Using simultaneous optical and near-infrared radial velocities from SOPHIE and SPIRou, this study investigates the wavelength dependence of the activity signal in EV Lac. It identifies two families of spectral lines with anti-correlated radial-velocity variations, linked to different spot-to-photosphere contrasts.</span>
+            <span data-en><strong>Context.</strong> In the search for exoplanets using radial velocities (RV), stellar activity has become one of the main limiting factors for detectability. Fortunately, activity-induced RV signals are wavelength-dependent or chromatic, unlike planetary signals. This study exploits the broad spectral coverage provided by the combined use of SOPHIE and SPIRou velocimeters to investigate the chromatic nature of the activity signal of the highly active M dwarf EV Lac.<br>
+            <strong>Aims.</strong> We aim to understand the origin of the strong wavelength dependence (chromaticity) observed in the RV signal of EV Lac by selecting spectral lines based on physical properties. In particular, we explore the impact of starspots by defining the contrast effect at the level of individual lines. The Zeeman effect is also considered in this study.<br>
+            <strong>Methods.</strong> SPIRou and SOPHIE spectra were reduced using the line-by-line (LBL) method. We performed custom RV calculations, using groups of spectral lines selected for their sensitivity to either the spot-to-photosphere contrast or the Zeeman effect. The sensitivity of each line to the spot is defined using a two-temperature model based on PHOENIX spectra, while Landé factors were used to quantify Zeeman sensitivity.<br>
+            <strong>Results.</strong> We find that the spectral lines are distributed in two distinct families of contrasts, producing anti-correlated RV signals. This leads to a partial cancellation of the total RV signal, especially at longer wavelengths and provides a natural explanation for the strong chromaticity observed in EV Lac. This sign-reversal effect is demonstrated here, for the first time, on empirical data. Building on this discovery, we propose a new approach to constraining spot temperatures and to mitigating stellar activity. This will open up promising avenues for improving activity corrections and enhancing the detection of exoplanets around active M dwarfs.</span>
             <span data-fr>À partir de mesures simultanées de vitesses radiales dans le visible et le proche infrarouge avec SOPHIE et SPIRou, cette étude analyse la dépendance en longueur d’onde du signal d’activité d’EV Lac. Elle met en évidence deux familles de raies spectrales présentant des variations de vitesses radiales anticorrélées, liées à différents contrastes entre taches et photosphère.</span>
           </p>
           <div class="keywords">
-            <span>EV Lac</span><span>Chromaticity</span><span>Starspots</span><span>Line-by-line analysis</span>
+            <span>line: profiles</span><span>techniques: radial velocities</span><span>planets and satellites: detection</span><span>stars: activity</span><span>starspots</span>
           </div>
           <div class="pub-actions">
             <a href="https://doi.org/10.1051/0004-6361/202554963" target="_blank" rel="noopener">A&amp;A article</a>
@@ -500,124 +624,220 @@
       </article>
 
       <!-- SELECTED CO-AUTHORED PUBLICATIONS -->
-      <div class="pub-group-heading">
-        <h2><span data-en>Selected co-authored publications</span><span data-fr>Publications sélectionnées en collaboration</span></h2>
+      <div class="pub-group-heading" id="coauthored-publications">
+        <h2><span data-en>Co-authored publications</span><span data-fr>Publications sélectionnées en collaboration</span></h2>
       </div>
 
-      <!-- STEFANOV: submitted manuscript, no public record located -->
+      <!-- Stefanov et al. -->
       <article class="publication">
         <div class="pub-meta">
           <span class="pub-year">2026</span>
           <span class="pub-type">Astronomy &amp; Astrophysics</span>
-          <span class="status"><span data-en>Submitted</span><span data-fr>Soumis</span></span>
+          <span class="status"><span data-en>Accepted</span><span data-fr>Accepté</span></span>
         </div>
         <div class="pub-content">
-          <h3>Temperature responses of spectral lines as an activity tracer in radial velocities</h3>
-          <p class="authors">A. K. Stefanov, É. Artigau, N. J. Cook, C. Cadieux, R. Doyon, J. I. González Hernández, A. Suárez Mascareño, N. Nari, R. Rebolo, X. Dumusque, J.-F. Donati, T. Forveille, <strong>P. Larue</strong>, J.-D. do Nascimento Jr.</p>
-          <p class="journal">Astronomy &amp; Astrophysics · 2026</p>
+          <h3><a target="_blank" rel="noopener">Temperature responses of spectral lines as an activity tracer in radial velocities</a></h3>
+          <p class="authors">A. K. Stefanov, É. Artigau, N. J. Cook, C. Cadieux, R. Doyon, J. I. González Hernández, A. Suárez Mascareño, N. Nari, R. Rebolo, X. Dumusque, J.-F. Donati, T. Forveille, <strong>Pierre Larue</strong>, and J.-D. do Nascimento Jr.</p>
+          <p class="journal">Astronomy &amp; Astrophysics (2026) · Accepted manuscript</p>
         </div>
       </article>
 
-      <!-- SF2A WORKSHOP SUMMARY -->
+      <!-- Weisserman et al. -->
       <article class="publication">
         <div class="pub-meta">
           <span class="pub-year">2026</span>
-          <span class="pub-type"><span data-en>Workshop summary</span><span data-fr>Synthèse d’atelier</span></span>
+          <span class="pub-type">Astronomy &amp; Astrophysics</span>
         </div>
         <div class="pub-content">
-          <h3><a href="https://arxiv.org/abs/2602.06564" target="_blank" rel="noopener">SF2A Environmental Transition Commission: Summary of the 2025 Workshop</a></h3>
-          <p class="authors">Faustine Cantalloube, Jack Berat, Naïs Fargette, <strong>Pierre Larue</strong>, N. Pourré, Sarah E. Anderson, Julien Milli, Jean-François Gonzalez, Olivier Berné, Didier Barret, Angèle Mouinié, Clarisse Picard, Karine Dassas, Jürgen Knödlseder, David Redon.</p>
-          <p class="journal">SF2A 2025 proceedings · arXiv:2602.06564 · 2026</p>
+          <h3><a href="https://ui.adsabs.harvard.edu/abs/2026A%26A...709A.165W/abstract" target="_blank" rel="noopener">Super-Earth masses and stellar abundances from NIRPS reveal tentative evidence for water-rich formation around M dwarfs</a></h3>
+          <p class="authors">Drew Weisserman, Nicole Gromek, Ryan Cloutier, Komal Bali, Charles Cadieux, Mykhaylo Plotnykov, Alexandrine L’Heureux, Avidaan Srivastava, Andres Carmona, Yolanda G. C. Frensch, Étienne Artigau, Frédérique Baron, Susana C. C. Barros, Björn Benneke, Xavier Bonfils, François Bouchy, Marta Bryan, Neil J. Cook, Nicolas B. Cowan, Eduardo Cristo, Xavier Delfosse, René Doyon, Xavier Dumusque, David Ehrenreich, Jonay I. González Hernández, David Lafrenière, Izan de Castro Leão, Christophe Lovis, Lison Malo, Bruno L. Canto Martins, Alejandro Suárez Mascareño, Jose Renan De Medeiros, Claudio Melo, Lucile Mignon, Christoph Mordasini, Francesco Pepe, Rafael Rebolo, Jason Rowe, Nuno C. Santos, Damien Ségransan, Stéphane Udry, Diana Valencia, Gregg Wade, José Luan A. Aguiar, Romain Allart, Luc Bazinet, Jean-Baptiste Delisle, Flavie Bélanger, Joshua Blackman, Vincent Bourrier, Pedro Branco, Vincent Bruniquel, Yann Carteret, Marion Cointepas, Antoine Darveau-Bernier, Laurie Dauplaise, Elisa Delgado-Mena, Caroline Dorn, Dhvani Doshi, João Faria, Dasaev O. Fontinele, Thierry Forveille, Jonathan Gagné, Frédéric Genest, Jennifer Glover, Roseane de Lima Gomes, Nolan Grieves, Melissa J. Hobson, H. Jens Hoeijmakers, Farbod Jahandar, Vigneshwaran Krishnamurthy, Pierrot Lamontagne, <strong>Pierre Larue</strong>, Henry Leath, Olivia Lim, Justin Lipper, Lina Messamah, Yuri S. Messias, Telmo Monteiro, Leslie Moranta, Khaled Al Moulla, Dany Mounzer, Georgia Mraz, Nicola Nari, Louise D. Nielsen, Ares Osborn, Jon Otegi, Léna Parc, Stefan Pelletier, Olivia Pereira, Caroline Piaulet-Ghorayeb, Riley Rosener, Julia Seidel, João Gomes da Silva, Ana Rita Costa Silva, Atanas K. Stefanov, Márcio A. Teixeira, Thomas Vandal, Valentina Vaulato, Joost P. Wardenier, and Vincent Yariv.</p>
+          <p class="journal">A&amp;A, 709, A165 (2026) · DOI: 10.1051/0004-6361/202558011</p>
           <div class="pub-actions">
-            <a href="https://arxiv.org/abs/2602.06564" target="_blank" rel="noopener">arXiv record</a>
-            <a href="https://sf2a.eu/proceedings/2025/2025sf2a.conf.361C.pdf" target="_blank" rel="noopener">SF2A proceedings PDF</a>
+            <a href="https://ui.adsabs.harvard.edu/abs/2026A%26A...709A.165W/abstract" target="_blank" rel="noopener">NASA ADS</a>
+            <a href="https://doi.org/10.1051/0004-6361/202558011" target="_blank" rel="noopener">A&amp;A article</a>
           </div>
         </div>
       </article>
 
-      <!-- GJ 4274 -->
+      <!-- Lamontagne et al. -->
       <article class="publication">
         <div class="pub-meta">
           <span class="pub-year">2026</span>
           <span class="pub-type">Astronomy &amp; Astrophysics</span>
         </div>
+        <div class="pub-content">
+          <h3><a href="https://ui.adsabs.harvard.edu/abs/2026A%26A...706A.278L/abstract" target="_blank" rel="noopener">NIRPS tightens the mass estimate of GJ 3090 b and detects a planet near the stellar rotation period</a></h3>
+          <p class="authors">Pierrot Lamontagne, Drew Weisserman, Charles Cadieux, David Lafrenière, Alexandrine L’Heureux, Mykhaylo Plotnykov, Léna Parc, Atanas K. Stefanov, Leslie Moranta, René Doyon, François Bouchy, Jean-Baptiste Delisle, Louise D. Nielsen, Gaspare Lo Curto, Frédérique Baron, Susana C. C. Barros, Björn Benneke, Xavier Bonfils, Marta Bryan, Bruno L. Canto Martins, Ryan Cloutier, Nicolas B. Cowan, Daniel Brito de Freitas, Jose Renan De Medeiros, Xavier Delfosse, Elisa Delgado-Mena, Xavier Dumusque, David Ehrenreich, Pedro Figueira, Jonay I. González Hernández, Izan de Castro Leão, Christophe Lovis, Lison Malo, Claudio Melo, Lucile Mignon, Christoph Mordasini, Francesco Pepe, Rafael Rebolo, Jason Rowe, Nuno C. Santos, Damien Ségransan, Alejandro Suárez Mascareño, Stéphane Udry, Diana Valencia, Gregg Wade, Manuel Abreu, José Luan A. Aguiar, Khaled Al Moulla, Guillaume Allain, Romain Allart, Jose Manuel Almenara, Tomy Arial, Hugues Auger, Luc Bazinet, Nicolas Blind, David Bohlender, Étienne Artigau, Isabelle Boisse, Anne Boucher, Vincent Bourrier, Sébastien Bovay, Pedro Branco, Christopher Broeg, Denis Brousseau, Alexandre Cabral, Andres Carmona, Yann Carteret, Zalpha Challita, David Charbonneau, Bruno Chazelas, Catherine A. Clark, João Coelho, Marion Cointepas, Karen A. Collins, Kevin I. Collins, Uriel Conod, Eduardo Cristo, Ana Rita Costa Silva, Antoine Darveau-Bernier, Laurie Dauplaise, Roseane de Lima Gomes, João Faria, Dasaev O. Fontinele, Thierry Forveille, Yolanda G. C. Frensch, Jonathan Gagné, Frédéric Genest, Ludovic Genolet, João Gomes da Silva, Félix Gracia Témich, Nicole Gromek, Nolan Grieves, Olivier Hernandez, Melissa J. Hobson, H. Jens Hoeijmakers, Norbert Hubin, Neil J. Cook, Marziye Jafariyazani, Farbod Jahandar, Ray Jayawardhana, Hans-Ulrich Käufl, Dan Kerley, Johann Kolb, Vigneshwaran Krishnamurthy, Benjamin Kung, <strong>Pierre Larue</strong>, Henry Leath, Olivia Lim, Allan M. Martins, Elisabeth C. Matthews, Jaymie Matthews, Jean-Sébastien Mayer, Stan Metchev, Lina Messamah, Yuri S. Messias, Dany Mounzer, Nicola Nari, Ares Osborn, Mathieu Ouellet, Jon Otegi, Luca Pasquini, Vera M. Passegger, Stefan Pelletier, Céline Peroux, Caroline Piaulet-Ghorayeb, Emanuela Pompei, Anne-Sophie Poulin-Girard, José Luis Rasilla, Vladimir Reshetov, Jonathan Saint-Antoine, Mirsad Sarajlic, Ivo Saviane, Robin Schnell, Alex Segovia, Julia Seidel, Armin Silber, Peter Sinclair, Michael Sordet, Danuta Sosnowska, Avidaan Srivastava, Márcio A. Teixeira, Simon Thibault, Philippe Vallée, Thomas Vandal, Valentina Vaulato, Joost P. Wardenier, Bachar Wehbe, Ivan Wevers, François Wildi, Vincent Yariv, and Gérard Zins.</p>
+          <p class="journal">A&amp;A, 706, A278 (2026) · DOI: 10.1051/0004-6361/202556887</p>
+          <div class="pub-actions">
+            <a href="https://ui.adsabs.harvard.edu/abs/2026A%26A...706A.278L/abstract" target="_blank" rel="noopener">NASA ADS</a>
+            <a href="https://doi.org/10.1051/0004-6361/202556887" target="_blank" rel="noopener">A&amp;A article</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Charpentier et al. — GJ 4274 -->
+      <article class="publication">
+        <div class="pub-meta"><span class="pub-year">2026</span><span class="pub-type">Astronomy &amp; Astrophysics</span></div>
         <div class="pub-content">
           <h3><a href="https://ui.adsabs.harvard.edu/abs/2026A%26A...705A.243C/abstract" target="_blank" rel="noopener">SPIRou detects two planets around the nearby M4.5V star GJ 4274</a></h3>
-          <p class="authors">Paul Charpentier, Claire Moutou, Jean-François Donati, <strong>Pierre Larue</strong>, Xavier Delfosse, Pía Cortés-Zuleta, Merwan Ould-Elhkim, Étienne Artigau, Charles Cadieux, Guillaume Hébrard, Alexandrine L’Heureux, Andrés Carmona, Florian Debras, Isabelle Boisse, Neil J. Cook, and the SPIRou science Consortium.</p>
+          <p class="authors">Paul Charpentier, Claire Moutou, Jean-François Donati, <strong>Pierre Larue</strong>, Xavier Delfosse, Pía Cortés-Zuleta, Merwan Ould-Elhkim, Étienne Artigau, Charles Cadieux, Guillaume Hébrard, Alexandrine L’Heureux, Andres Carmona, Florian Debras, Isabelle Boisse, Neil James Cook, and the SPIRou science Consortium.</p>
           <p class="journal">A&amp;A, 705, A243 (2026) · DOI: 10.1051/0004-6361/202557666</p>
-          <div class="pub-actions">
-            <a href="https://ui.adsabs.harvard.edu/abs/2026A%26A...705A.243C/abstract" target="_blank" rel="noopener">NASA ADS</a>
-            <a href="https://doi.org/10.1051/0004-6361/202557666" target="_blank" rel="noopener">A&amp;A article</a>
-          </div>
+          <div class="pub-actions"><a href="https://ui.adsabs.harvard.edu/abs/2026A%26A...705A.243C/abstract" target="_blank" rel="noopener">NASA ADS</a><a href="https://doi.org/10.1051/0004-6361/202557666" target="_blank" rel="noopener">A&amp;A article</a></div>
         </div>
       </article>
 
-      <!-- SPIRou ACTIVITY PROXY -->
+      <!-- Suárez Mascareño et al. -->
       <article class="publication">
-        <div class="pub-meta">
-          <span class="pub-year">2025</span>
-          <span class="pub-type">Astronomy &amp; Astrophysics</span>
+        <div class="pub-meta"><span class="pub-year">2025</span><span class="pub-type">Astronomy &amp; Astrophysics</span></div>
+        <div class="pub-content">
+          <h3><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...700A..11S/abstract" target="_blank" rel="noopener">Diving into the planetary system of Proxima with NIRPS: Breaking the metre per second barrier in the infrared</a></h3>
+          <p class="authors">Alejandro Suárez Mascareño, Étienne Artigau, Lucile Mignon, Xavier Delfosse, Neil J. Cook, François Bouchy, René Doyon, Jonay I. González Hernández, Thomas Vandal, Izan de Castro Leão, Atanas K. Stefanov, João Faria, Charles Cadieux, Pierrot Lamontagne, Frédérique Baron, Susana C. C. Barros, Björn Benneke, Xavier Bonfils, Marta Bryan, Bruno L. Canto Martins, Ryan Cloutier, Nicolas B. Cowan, Daniel Brito de Freitas, Jose Renan De Medeiros, Elisa Delgado-Mena, Pedro Figueira, Xavier Dumusque, David Ehrenreich, David Lafrenière, Christophe Lovis, Lison Malo, Claudio Melo, Christoph Mordasini, Francesco Pepe, Rafael Rebolo, Jason Rowe, Nuno C. Santos, Damien Ségransan, Stéphane Udry, Diana Valencia, Gregg Wade, Manuel Abreu, José L. A. Aguiar, Khaled Al Moulla, Guillaume Allain, Romain Allart, Tomy Arial, Hugues Auger, Luc Bazinet, Nicolas Blind, David Bohlender, Isabelle Boisse, Anne Boucher, Vincent Bourrier, Sébastien Bovay, Christopher Broeg, Denis Brousseau, Alexandre Cabral, Andres Carmona, Yann Carteret, Zalpha Challita, Bruno Chazelas, João Coelho, Marion Cointepas, Uriel Conod, Eduardo Cristo, Ana Rita Costa Silva, Antoine Darveau-Bernier, Laurie Dauplaise, Jean-Baptiste Delisle, Roseane de Lima Gomes, Thierry Forveille, Yolanda G. C. Frensch, Jonathan Gagné, Frédéric Genest, Ludovic Genolet, Félix Gracia Témich, Olivier Hernandez, Melissa J. Hobson, H. Jens Hoeijmakers, Norbert Hubin, Farbod Jahandar, Ray Jayawardhana, Hans-Ulrich Käufl, Dan Kerley, Johann Kolb, Vigneshwaran Krishnamurthy, Benjamin Kung, Alexandrine L’Heureux, <strong>Pierre Larue</strong>, Henry Leath, Olivia Lim, Gaspare Lo Curto, Allan M. Martins, Jaymie Matthews, Jean-Sébastien Mayer, Yuri S. Messias, Stan Metchev, Leslie Moranta, Dany Mounzer, Nicola Nari, Louise D. Nielsen, Ares Osborn, Mathieu Ouellet, Jon Otegi, Léna Parc, Luca Pasquini, Vera M. Passegger, Stefan Pelletier, Céline Peroux, Caroline Piaulet-Ghorayeb, Mykhaylo Plotnykov, Emanuela Pompei, Anne-Sophie Poulin-Girard, José Luis Rasilla, Vladimir Reshetov, Jonathan Saint-Antoine, Mirsad Sarajlic, Ivo Saviane, Robin Schnell, Alex Segovia, Julia Seidel, Armin Silber, Peter Sinclair, Michael Sordet, Danuta Sosnowska, Avidaan Srivastava, Márcio A. Teixeira, Simon Thibault, Philippe Vallée, Valentina Vaulato, Joost P. Wardenier, Bachar Wehbe, Drew Weisserman, Ivan Wevers, François Wildi, Vincent Yariv, and Gérard Zins.</p>
+          <p class="journal">A&amp;A, 700, A11 (2025) · DOI: 10.1051/0004-6361/202553728</p>
+          <div class="pub-actions"><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...700A..11S/abstract" target="_blank" rel="noopener">NASA ADS</a><a href="https://doi.org/10.1051/0004-6361/202553728" target="_blank" rel="noopener">A&amp;A article</a><a href="https://arxiv.org/abs/2507.21751" target="_blank" rel="noopener">arXiv</a></div>
         </div>
+      </article>
+
+      <!-- Bouchy et al. -->
+      <article class="publication">
+        <div class="pub-meta"><span class="pub-year">2025</span><span class="pub-type">Astronomy &amp; Astrophysics</span></div>
+        <div class="pub-content">
+          <h3><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...700A..10B/abstract" target="_blank" rel="noopener">NIRPS joining HARPS at ESO 3.6 m: On-sky performance and science objectives</a></h3>
+          <p class="authors">François Bouchy, René Doyon, Francesco Pepe, Claudio Melo, Étienne Artigau, Lison Malo, François Wildi, Frédérique Baron, Xavier Delfosse, Jose Renan De Medeiros, Rafael Rebolo, Nuno C. Santos, Gregg Wade, Romain Allart, Khaled Al Moulla, Nicolas Blind, Charles Cadieux, Bruno L. Canto Martins, Neil J. Cook, Xavier Dumusque, Yolanda Frensch, Frédéric Genest, Jonay I. González Hernández, Nolan Grieves, Gaspare Lo Curto, Christophe Lovis, Lucile Mignon, Louise D. Nielsen, Anne-Sophie Poulin-Girard, José Luis Rasilla, Vladimir Reshetov, Danuta Sosnowska, Michael Sordet, Jonathan Saint-Antoine, Alejandro Suárez Mascareño, Simon Thibault, Philippe Vallée, Thomas Vandal, Manuel Abreu, José L. A. Aguiar, Guillaume Allain, Tomy Arial, Hugues Auger, Susana C. C. Barros, Luc Bazinet, Björn Benneke, Xavier Bonfils, Anne Boucher, Vincent Bourrier, Sébastien Bovay, Christopher Broeg, Denis Brousseau, Vincent Bruniquel, Marta Bryan, Alexandre Cabral, Andres Carmona, Yann Carteret, Zalpha Challita, Bruno Chazelas, Ryan Cloutier, João Coelho, Marion Cointepas, Uriel Conod, Nicolas B. Cowan, Eduardo Cristo, João Gomes da Silva, Laurie Dauplaise, Antoine Darveau-Bernier, Roseane de Lima Gomes, Daniel Brito de Freitas, Elisa Delgado-Mena, Jean-Baptiste Delisle, David Ehrenreich, João Faria, Pedro Figueira, Dasaev O. Fontinele, Thierry Forveille, Jonathan Gagné, Ludovic Genolet, Félix Gracia Témich, Olivier Hernandez, Melissa J. Hobson, H. Jens Hoeijmakers, Norbert Hubin, Farbod Jahandar, Ray Jayawardhana, Hans-Ulrich Käufl, Dan Kerley, Johann Kolb, Vigneshwaran Krishnamurthy, David Lafrenière, Pierrot Lamontagne, <strong>Pierre Larue</strong>, Henry Leath, Alexandrine L’Heureux, Izan de Castro Leão, Olivia Lim, Allan M. Martins, Jaymie Matthews, Jean-Sébastien Mayer, Yuri S. Messias, Stan Metchev, Leslie Moranta, Christoph Mordasini, Dany Mounzer, Nicola Nari, Ares Osborn, Mathieu Ouellet, Jon Otegi, Léna Parc, Luca Pasquini, Vera M. Passegger, Stefan Pelletier, Céline Peroux, Caroline Piaulet-Ghorayeb, Mykhaylo Plotnykov, Emanuela Pompei, Jason Rowe, Mirsad Sarajlic, Alex Segovia, Julia Seidel, Damien Ségransan, Robin Schnell, Ana Rita Costa Silva, Avidaan Srivastava, Atanas K. Stefanov, Márcio A. Teixeira, Stéphane Udry, Diana Valencia, Valentina Vaulato, Joost P. Wardenier, Bachar Wehbe, Drew Weisserman, Vincent Yariv, and Gérard Zins.</p>
+          <p class="journal">A&amp;A, 700, A10 (2025) · DOI: 10.1051/0004-6361/202453341</p>
+          <div class="pub-actions"><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...700A..10B/abstract" target="_blank" rel="noopener">NASA ADS</a><a href="https://doi.org/10.1051/0004-6361/202453341" target="_blank" rel="noopener">A&amp;A article</a><a href="https://arxiv.org/abs/2507.21767" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </article>
+
+      <!-- Carmona et al. — Gl 410 -->
+      <article class="publication">
+        <div class="pub-meta"><span class="pub-year">2025</span><span class="pub-type">Astronomy &amp; Astrophysics</span></div>
+        <div class="pub-content">
+          <h3><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...700A.222C/abstract" target="_blank" rel="noopener">Characterizing planetary systems with SPIRou: Detection of a sub-Neptune in a 6-day period orbit around the M dwarf Gl 410</a></h3>
+          <p class="authors">Andres Carmona, Xavier Delfosse, Merwan Ould-Elhkim, Pía Cortés-Zuleta, N. C. Hara, Étienne Artigau, Claire Moutou, A. C. Petit, Lucile Mignon, Jean-François Donati, Neil J. Cook, Jonathan Gagné, Thierry Forveille, R. F. Díaz, E. Martioli, L. Arnold, Charles Cadieux, Isabelle Boisse, J. Morin, P. Petit, P. Fouqué, Xavier Bonfils, Guillaume Hébrard, L. Acuña, J.-D. do Nascimento Jr., Ryan Cloutier, N. Astudillo-Defru, François Bouchy, Vincent Bourrier, S. Dalal, M. Deleuil, René Doyon, Xavier Dumusque, S. Grouffal, N. Heidari, S. Hoyer, <strong>Pierre Larue</strong>, F. Kiefer, A. Santerne, Damien Ségransan, J. Serrano Bell, M. Stalport, S. Sulis, Stéphane Udry, and H. G. Vivien.</p>
+          <p class="journal">A&amp;A, 700, A222 (2025) · DOI: 10.1051/0004-6361/202452513</p>
+          <div class="pub-actions"><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...700A.222C/abstract" target="_blank" rel="noopener">NASA ADS</a><a href="https://doi.org/10.1051/0004-6361/202452513" target="_blank" rel="noopener">A&amp;A article</a><a href="https://arxiv.org/abs/2504.03572" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </article>
+
+      <!-- Gomes da Silva et al. -->
+      <article class="publication">
+        <div class="pub-meta"><span class="pub-year">2025</span><span class="pub-type">Astronomy &amp; Astrophysics</span></div>
+        <div class="pub-content">
+          <h3><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...700A.177G/abstract" target="_blank" rel="noopener">Blind search for activity-sensitive lines in the near-infrared using HARPS and NIRPS observations of Proxima and Gl 581</a></h3>
+          <p class="authors">João Gomes da Silva, Elisa Delgado-Mena, Nuno C. Santos, Telmo Monteiro, <strong>Pierre Larue</strong>, Alejandro Suárez Mascareño, Xavier Delfosse, Lucile Mignon, Étienne Artigau, Nicola Nari, Manuel Abreu, José L. A. Aguiar, Khaled Al Moulla, Guillaume Allain, Romain Allart, Tomy Arial, Hugues Auger, Frédérique Baron, Susana C. C. Barros, Luc Bazinet, Björn Benneke, Nicolas Blind, David Bohlender, Isabelle Boisse, Xavier Bonfils, Anne Boucher, François Bouchy, Vincent Bourrier, Sébastien Bovay, Pedro Branco, Christopher Broeg, Denis Brousseau, Vincent Bruniquel, Marta Bryan, Alexandre Cabral, Charles Cadieux, Bruno L. Canto Martins, and the NIRPS consortium.</p>
+          <p class="journal">A&amp;A, 700, A177 (2025) · DOI: 10.1051/0004-6361/202555013</p>
+          <div class="pub-actions"><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...700A.177G/abstract" target="_blank" rel="noopener">NASA ADS</a><a href="https://doi.org/10.1051/0004-6361/202555013" target="_blank" rel="noopener">A&amp;A article</a></div>
+        </div>
+      </article>
+
+      <!-- Vaulato et al. -->
+      <article class="publication">
+        <div class="pub-meta"><span class="pub-year">2025</span><span class="pub-type">Astronomy &amp; Astrophysics</span></div>
+        <div class="pub-content">
+          <h3><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...700A...9V/abstract" target="_blank" rel="noopener">Hydride ion continuum hides absorption signatures in the NIRPS near-infrared transmission spectrum of the ultra-hot gas giant WASP-189b</a></h3>
+          <p class="authors">Valentina Vaulato, Stefan Pelletier, David Ehrenreich, Romain Allart, Eduardo Cristo, Michal Steiner, Xavier Dumusque, Hritam Chakraborty, Monika Lendl, Avidaan Srivastava, Étienne Artigau, Frédérique Baron, Susana C. C. Barros, Björn Benneke, Xavier Bonfils, François Bouchy, Marta Bryan, Bruno L. Canto Martins, Ryan Cloutier, Neil J. Cook, Nicolas B. Cowan, Jose Renan De Medeiros, Xavier Delfosse, René Doyon, Jonay I. González Hernández, David Lafrenière, Izan de Castro Leão, Christophe Lovis, Lison Malo, Claudio Melo, Lucile Mignon, Christoph Mordasini, Francesco Pepe, Rafael Rebolo, Jason Rowe, Nuno C. Santos, Damien Ségransan, Alejandro Suárez Mascareño, Stéphane Udry, Diana Valencia, Gregg Wade, Khaled Al Moulla, Jose Manuel Almenara, Babatunde Akinsanmi, Luc Bazinet, Vincent Bourrier, Charles Cadieux, Andres Carmona, Yann Carteret, Ana Rita Costa Silva, Antoine Darveau-Bernier, Laurie Dauplaise, Roseane de Lima Gomes, Jean-Baptiste Delisle, Thierry Forveille, Yolanda Frensch, Jonathan Gagné, Frédéric Genest, João Gomes da Silva, Nolan Grieves, Melissa J. Hobson, Vigneshwaran Krishnamurthy, Alexandrine L’Heureux, Pierrot Lamontagne, <strong>Pierre Larue</strong>, Olivia Lim, Gaspare Lo Curto, Yuri S. Messias, Leslie Moranta, Dany Mounzer, Nicola Nari, Ares Osborn, Léna Parc, Caroline Piaulet, Mykhaylo Plotnykov, Angelica Psaridi, Atanas K. Stefanov, Márcio A. Teixeira, Thomas Vandal, Joost P. Wardenier, Drew Weisserman, and Vincent Yariv.</p>
+          <p class="journal">A&amp;A, 700, A9 (2025) · DOI: 10.1051/0004-6361/202452972</p>
+          <div class="pub-actions"><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...700A...9V/abstract" target="_blank" rel="noopener">NASA ADS</a><a href="https://doi.org/10.1051/0004-6361/202452972" target="_blank" rel="noopener">A&amp;A article</a></div>
+        </div>
+      </article>
+
+      <!-- Parc et al. -->
+      <article class="publication">
+        <div class="pub-meta"><span class="pub-year">2025</span><span class="pub-type">Astronomy &amp; Astrophysics</span></div>
+        <div class="pub-content">
+          <h3><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...702A.138P/abstract" target="_blank" rel="noopener">NIRPS and TESS reveal a peculiar system around the M dwarf TOI-756: A transiting sub-Neptune and a cold eccentric giant</a></h3>
+          <p class="authors">Léna Parc, François Bouchy, Neil J. Cook, Nolan Grieves, Étienne Artigau, Alexandrine L’Heureux, René Doyon, Yuri S. Messias, Frédérique Baron, Susana C. C. Barros, Björn Benneke, Xavier Bonfils, Marta Bryan, Bruno L. Canto Martins, Ryan Cloutier, Nicolas B. Cowan, Daniel Brito de Freitas, Jose Renan De Medeiros, Xavier Delfosse, Elisa Delgado-Mena, Xavier Dumusque, David Ehrenreich, Pedro Figueira, Jonay I. González Hernández, David Lafrenière, Izan de Castro Leão, Christophe Lovis, Lison Malo, Claudio Melo, Lucile Mignon, Christoph Mordasini, Francesco Pepe, Rafael Rebolo, Jason Rowe, Nuno C. Santos, Damien Ségransan, Alejandro Suárez Mascareño, Stéphane Udry, Diana Valencia, Gregg Wade, Manuel Abreu, José L. A. Aguiar, Khaled Al Moulla, Guillaume Allain, Romain Allart, Jose Manuel Almenara, Tomy Arial, Hugues Auger, Luc Bazinet, Nicolas Blind, David Bohlender, Anne Boucher, Vincent Bourrier, Sébastien Bovay, Pedro Branco, Christopher Broeg, Denis Brousseau, Alexandre Cabral, Charles Cadieux, Andres Carmona, Yann Carteret, Zalpha Challita, David Charbonneau, Bruno Chazelas, Catherine A. Clark, João Coelho, Marion Cointepas, Karen A. Collins, Kevin I. Collins, Uriel Conod, Eduardo Cristo, Ana Rita Costa Silva, Antoine Darveau-Bernier, Laurie Dauplaise, Roseane de Lima Gomes, João Faria, Dasaev O. Fontinele, Thierry Forveille, Yolanda G. C. Frensch, Jonathan Gagné, Frédéric Genest, Ludovic Genolet, João Gomes da Silva, Félix Gracia Témich, Nicole Gromek, Nolan Grieves, Olivier Hernandez, Melissa J. Hobson, H. Jens Hoeijmakers, Norbert Hubin, Neil J. Cook, and the NIRPS team including <strong>Pierre Larue</strong>.</p>
+          <p class="journal">A&amp;A, 702, A138 (2025) · DOI: 10.1051/0004-6361/202555684</p>
+          <div class="pub-actions"><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...702A.138P/abstract" target="_blank" rel="noopener">NASA ADS</a><a href="https://doi.org/10.1051/0004-6361/202555684" target="_blank" rel="noopener">A&amp;A article</a><a href="https://arxiv.org/abs/2510.14927" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </article>
+
+      <!-- Charpentier et al. — activity proxy -->
+      <article class="publication">
+        <div class="pub-meta"><span class="pub-year">2025</span><span class="pub-type">Astronomy &amp; Astrophysics</span></div>
         <div class="pub-content">
           <h3><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...701A..17C/abstract" target="_blank" rel="noopener">A reliable activity proxy in SPIRou spectra of M dwarfs using machine learning</a></h3>
-          <p class="authors">Paul Charpentier, Claire Moutou, Jean-François Donati, Paul I. Cristofari, <strong>Pierre Larue</strong>, Sandie Marion, Thea Hood, Merwan Ould-Elhkim, Étienne Artigau, Charles Cadieux, Isabelle Boisse, Andrés Carmona, Neil J. Cook, Xavier Delfosse, René Doyon, Julien Morin, and the SLS Consortium.</p>
+          <p class="authors">Paul Charpentier, Claire Moutou, Jean-François Donati, Paul I. Cristofari, <strong>Pierre Larue</strong>, Sandie Marion, Thea Hood, Merwan Ould-Elhkim, Étienne Artigau, Charles Cadieux, Isabelle Boisse, Andres Carmona, Neil James Cook, Xavier Delfosse, René Doyon, Julien Morin, and the SPIRou Legacy Survey Consortium.</p>
           <p class="journal">A&amp;A, 701, A17 (2025) · DOI: 10.1051/0004-6361/202554832</p>
-          <div class="pub-actions">
-            <a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...701A..17C/abstract" target="_blank" rel="noopener">NASA ADS</a>
-            <a href="https://doi.org/10.1051/0004-6361/202554832" target="_blank" rel="noopener">A&amp;A article</a>
-          </div>
+          <div class="pub-actions"><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...701A..17C/abstract" target="_blank" rel="noopener">NASA ADS</a><a href="https://doi.org/10.1051/0004-6361/202554832" target="_blank" rel="noopener">A&amp;A article</a></div>
         </div>
       </article>
 
-      <!-- GL 725A b -->
+      <!-- Coulombe et al. -->
       <article class="publication">
-        <div class="pub-meta">
-          <span class="pub-year">2025</span>
-          <span class="pub-type">Astronomy &amp; Astrophysics</span>
-        </div>
+        <div class="pub-meta"><span class="pub-year">2025</span><span class="pub-type">The Astronomical Journal</span></div>
         <div class="pub-content">
-          <h3><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...693A164C/abstract" target="_blank" rel="noopener">Gl 725A b: A potential super-Earth detected with SOPHIE and SPIRou in an M dwarf binary system at 3.5 pc</a></h3>
-          <p class="authors">P. Cortés-Zuleta, I. Boisse, M. Ould-Elhkim, T. G. Wilson, <strong>P. Larue</strong>, A. Carmona, X. Delfosse, J.-F. Donati, T. Forveille, C. Moutou, A. Collier Cameron, É. Artigau, L. Acuña, L. Altinier, N. Astudillo-Defru, C. Baruteau, X. Bonfils, S. Cabrit, C. Cadieux, N. J. Cook, E. Decocq, R. F. Díaz, P. Fouqué, J. Gomes da Silva, K. Grankin, S. Grouffal, N. Hara, G. Hébrard, N. Heidari, J. H. C. Martins, E. Martioli, M. Maurice, J. Scigliuto, J. Serrano Bell, S. Sulis, A. C. Petit, and H. G. Vivien.</p>
+          <h3><a href="https://ui.adsabs.harvard.edu/abs/2025AJ....170..226C/abstract" target="_blank" rel="noopener">Possible Evidence for the Presence of Volatiles on the Warm Super-Earth TOI-270 b</a></h3>
+          <p class="authors">Louis-Philippe Coulombe, Björn Benneke, Joshua Krissansen-Totton, Alexandrine L’Heureux, Caroline Piaulet-Ghorayeb, Michael Radica, Pierre-Alexis Roy, Eva-Maria Ahrer, Charles Cadieux, Yamila Miguel, Hilke E. Schlichting, Elisa Delgado-Mena, Christopher Monaghan, Hanna Adamski, Eshan Raul, Ryan Cloutier, Thaddeus D. Komacek, Jake Taylor, Cyril Gapp, Romain Allart, François Bouchy, Bruno L. Canto Martins, Neil J. Cook, René Doyon, Thomas M. Evans-Soma, <strong>Pierre Larue</strong>, Alejandro Suárez Mascareño, and Joost P. Wardenier.</p>
+          <p class="journal">AJ, 170, 226 (2025) · DOI: 10.3847/1538-3881/adfc6a</p>
+          <div class="pub-actions"><a href="https://ui.adsabs.harvard.edu/abs/2025AJ....170..226C/abstract" target="_blank" rel="noopener">NASA ADS</a><a href="https://doi.org/10.3847/1538-3881/adfc6a" target="_blank" rel="noopener">AJ article</a><a href="https://arxiv.org/abs/2509.14224" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </article>
+
+      <!-- Ould-Elhkim et al. -->
+      <article class="publication">
+        <div class="pub-meta"><span class="pub-year">2025</span><span class="pub-type">Astronomy &amp; Astrophysics</span></div>
+        <div class="pub-content">
+          <h3><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...696A.152O/abstract" target="_blank" rel="noopener">The SPIRou Legacy Survey: Near-infrared and optical radial velocity analysis of Gl 480 and Gl 382 using SPIRou, HARPS and CARMENES spectrographs</a></h3>
+          <p class="authors">Merwan Ould-Elhkim, Claire Moutou, Jean-François Donati, Étienne Artigau, Charles Cadieux, E. Martioli, Thierry Forveille, João Gomes da Silva, Ryan Cloutier, Andres Carmona, P. Fouqué, Paul Charpentier, <strong>Pierre Larue</strong>, Neil J. Cook, Xavier Delfosse, and René Doyon.</p>
+          <p class="journal">A&amp;A, 696, A152 (2025) · DOI: 10.1051/0004-6361/202347814</p>
+          <div class="pub-actions"><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...696A.152O/abstract" target="_blank" rel="noopener">NASA ADS</a><a href="https://doi.org/10.1051/0004-6361/202347814" target="_blank" rel="noopener">A&amp;A article</a></div>
+        </div>
+      </article>
+
+      <!-- Cortés-Zuleta et al. -->
+      <article class="publication">
+        <div class="pub-meta"><span class="pub-year">2025</span><span class="pub-type">Astronomy &amp; Astrophysics</span></div>
+        <div class="pub-content">
+          <h3><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...693A.164C/abstract" target="_blank" rel="noopener">Gl 725A b: A potential super-Earth detected with SOPHIE and SPIRou in an M dwarf binary system at 3.5 pc</a></h3>
+          <p class="authors">Pía Cortés-Zuleta, Isabelle Boisse, Merwan Ould-Elhkim, T. G. Wilson, <strong>Pierre Larue</strong>, Andres Carmona, Xavier Delfosse, Jean-François Donati, Thierry Forveille, Claire Moutou, A. Collier Cameron, Étienne Artigau, L. Acuña, L. Altinier, N. Astudillo-Defru, C. Baruteau, Xavier Bonfils, S. Cabrit, Charles Cadieux, N. J. Cook, E. Decocq, R. F. Díaz, P. Fouqué, João Gomes da Silva, K. Grankin, S. Grouffal, N. Hara, Guillaume Hébrard, N. Heidari, J. H. C. Martins, E. Martioli, M. Maurice, J. Scigliuto, J. Serrano Bell, and additional SOPHIE/SPIRou collaborators.</p>
           <p class="journal">A&amp;A, 693, A164 (2025) · DOI: 10.1051/0004-6361/202451646</p>
-          <div class="pub-actions">
-            <a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...693A164C/abstract" target="_blank" rel="noopener">NASA ADS</a>
-            <a href="https://arxiv.org/abs/2411.09506" target="_blank" rel="noopener">arXiv preprint</a>
-            <a href="https://doi.org/10.1051/0004-6361/202451646" target="_blank" rel="noopener">A&amp;A article</a>
-          </div>
+          <div class="pub-actions"><a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...693A.164C/abstract" target="_blank" rel="noopener">NASA ADS</a><a href="https://doi.org/10.1051/0004-6361/202451646" target="_blank" rel="noopener">A&amp;A article</a></div>
         </div>
       </article>
 
-      <!-- SUB-KELVIN TEMPERATURE VARIATIONS -->
+      <!-- Cantalloube et al. -->
       <article class="publication">
-        <div class="pub-meta">
-          <span class="pub-year">2024</span>
-          <span class="pub-type">The Astronomical Journal</span>
-        </div>
+        <div class="pub-meta"><span class="pub-year">2026</span><span class="pub-type">SF2A Proceedings</span></div>
         <div class="pub-content">
-          <h3><a href="https://ui.adsabs.harvard.edu/abs/2024AJ....168..252A/abstract" target="_blank" rel="noopener">Measuring Sub-Kelvin Variations in Stellar Temperature with High-Resolution Spectroscopy</a></h3>
-          <p class="authors">Étienne Artigau, Charles Cadieux, Neil J. Cook, René Doyon, Laurie Dauplaise, Luc Arnold, Maya Cadieux, Jean-François Donati, Paul Cristofari, Xavier Delfosse, Pascal Fouqué, Claire Moutou, <strong>Pierre Larue</strong>, Romain Allart.</p>
-          <p class="journal">The Astronomical Journal, 168, 252 (2024) · arXiv:2409.07260</p>
-          <div class="pub-actions">
-            <a href="https://ui.adsabs.harvard.edu/abs/2024AJ....168..252A/abstract" target="_blank" rel="noopener">NASA ADS</a>
-            <a href="https://arxiv.org/abs/2409.07260" target="_blank" rel="noopener">arXiv preprint</a>
-          </div>
+          <h3><a href="https://arxiv.org/abs/2602.06564" target="_blank" rel="noopener">SF2A Environmental Transition Commission: Summary of the 2025 workshop</a></h3>
+          <p class="authors">Faustine Cantalloube, Jack Berat, Naïs Fargette, <strong>Pierre Larue</strong>, N. Pourré, Sarah E. Anderson, Julien Milli, Jean-François Gonzalez, Olivier Berné, Didier Barret, Angèle Mouinié, Clarisse Picard, Karine Dassas, Jürgen Knödlseder, David Redon.</p>
+          <p class="journal">SF2A Proceedings (2025), 361–365 · arXiv:2602.06564 (2026)</p>
+          <div class="pub-actions"><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260206564C/abstract" target="_blank" rel="noopener">NASA ADS</a><a href="https://arxiv.org/abs/2602.06564" target="_blank" rel="noopener">arXiv</a><a href="https://sf2a.eu/proceedings/2025/2025sf2a.conf.361C.pdf" target="_blank" rel="noopener">Proceedings</a></div>
         </div>
       </article>
 
-      <!-- NEUTRON TO HIDDEN-NEUTRON OSCILLATIONS -->
+      <!-- Artigau et al. -->
       <article class="publication">
-        <div class="pub-meta">
-          <span class="pub-year">2023</span>
-          <span class="pub-type">Physical Review Letters</span>
+        <div class="pub-meta"><span class="pub-year">2024</span><span class="pub-type">The Astronomical Journal</span></div>
+        <div class="pub-content">
+          <h3><a href="https://ui.adsabs.harvard.edu/abs/2024AJ....168..252A/abstract" target="_blank" rel="noopener">Measuring Sub-Kelvin Variations in Stellar Temperature with High-resolution Spectroscopy</a></h3>
+          <p class="authors">Étienne Artigau, Charles Cadieux, Neil J. Cook, René Doyon, Laurie Dauplaise, Luc Arnold, Maya Cadieux, Jean-François Donati, Paul Cristofari, Xavier Delfosse, Pascal Fouqué, Claire Moutou, <strong>Pierre Larue</strong>, and Romain Allart.</p>
+          <p class="journal">AJ, 168, 252 (2024) · DOI: 10.3847/1538-3881/ad7b30</p>
+          <div class="pub-actions"><a href="https://ui.adsabs.harvard.edu/abs/2024AJ....168..252A/abstract" target="_blank" rel="noopener">NASA ADS</a><a href="https://doi.org/10.3847/1538-3881/ad7b30" target="_blank" rel="noopener">AJ article</a><a href="https://arxiv.org/abs/2409.07260" target="_blank" rel="noopener">arXiv</a></div>
         </div>
+      </article>
+
+      <!-- Heidari et al. -->
+      <article class="publication">
+        <div class="pub-meta"><span class="pub-year">2024</span><span class="pub-type">Astronomy &amp; Astrophysics</span></div>
+        <div class="pub-content">
+          <h3><a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...681A..55H/abstract" target="_blank" rel="noopener">The SOPHIE search for northern extrasolar planets: XIX. A system including a cold sub-Neptune potentially transiting a V = 6.5 star HD 88986</a></h3>
+          <p class="authors">N. Heidari, Isabelle Boisse, N. C. Hara, T. G. Wilson, F. Kiefer, Guillaume Hébrard, F. Philipot, S. Hoyer, K. G. Stassun, G. W. Henry, N. C. Santos, L. Acuña, D. Almasian, L. Arnold, N. Astudillo-Defru, O. Attia, Xavier Bonfils, François Bouchy, Vincent Bourrier, B. Collet, Pía Cortés-Zuleta, Andres Carmona, Xavier Delfosse, S. Dalal, M. Deleuil, O. D. S. Demangeon, R. F. Díaz, Xavier Dumusque, David Ehrenreich, Thierry Forveille, M. J. Hobson, J. S. Jenkins, J. M. Jenkins, A. M. Lagrange, D. W. Latham, <strong>Pierre Larue</strong>, J. Liu, Claire Moutou, Lucile Mignon, H. P. Osborn, Francesco Pepe, D. Rapetti, J. Rodrigues, A. Santerne, Damien Ségransan, A. Shporer, S. Sulis, G. Torres, Stéphane Udry, F. Vakili, A. Vanderburg, O. Venot, H. G. Vivien, and J. I. Vines.</p>
+          <p class="journal">A&amp;A, 681, A55 (2024) · DOI: 10.1051/0004-6361/202347897</p>
+          <div class="pub-actions"><a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...681A..55H/abstract" target="_blank" rel="noopener">NASA ADS</a><a href="https://doi.org/10.1051/0004-6361/202347897" target="_blank" rel="noopener">A&amp;A article</a><a href="https://arxiv.org/abs/2311.13513" target="_blank" rel="noopener">arXiv</a></div>
+        </div>
+      </article>
+
+      <!-- Ban et al. -->
+      <article class="publication">
+        <div class="pub-meta"><span class="pub-year">2023</span><span class="pub-type">Physical Review Letters</span></div>
         <div class="pub-content">
           <h3><a href="https://ui.adsabs.harvard.edu/abs/2023PhRvL.131s1801B/abstract" target="_blank" rel="noopener">Search for Neutron-to-Hidden-Neutron Oscillations in an Ultracold Neutron Beam</a></h3>
-          <p class="authors">G. Ban, J. Chen, T. Lefort, O. Naviliat-Cuncic, W. Saenz-Arevalo, P.-J. Chiu, B. Clément, <strong>Pierre Larue</strong>, G. Pignol, S. Roccia, M. Guigue, T. Jenke, B. Perriolat, P. Schmidt-Wellenburg.</p>
+          <p class="authors">G. Ban, J. Chen, T. Lefort, O. Naviliat-Cuncic, W. Saenz-Arevalo, P.-J. Chiu, B. Clément, <strong>P. Larue</strong>, G. Pignol, S. Roccia, M. Guigue, T. Jenke, B. Perriolat, and P. Schmidt-Wellenburg.</p>
           <p class="journal">Physical Review Letters, 131, 191801 (2023) · DOI: 10.1103/PhysRevLett.131.191801</p>
-          <div class="pub-actions">
-            <a href="https://ui.adsabs.harvard.edu/abs/2023PhRvL.131s1801B/abstract" target="_blank" rel="noopener">NASA ADS</a>
-            <a href="https://doi.org/10.1103/PhysRevLett.131.191801" target="_blank" rel="noopener">APS article</a>
-          </div>
+          <div class="pub-actions"><a href="https://ui.adsabs.harvard.edu/abs/2023PhRvL.131s1801B/abstract" target="_blank" rel="noopener">NASA ADS</a><a href="https://doi.org/10.1103/PhysRevLett.131.191801" target="_blank" rel="noopener">PRL article</a></div>
         </div>
       </article>
 
@@ -637,6 +857,85 @@
       document.documentElement.lang = isFrench ? 'fr' : 'en';
       toggle.textContent = isFrench ? 'EN' : 'FR';
     });
+
+    const compoundSurnames = new Map([
+      ['Alejandro Suárez Mascareño', 'Suárez Mascareño'],
+      ['João Gomes da Silva', 'Gomes da Silva']
+    ]);
+    let publication = document.getElementById('coauthored-publications').nextElementSibling;
+    while (publication && !publication.classList.contains('pub-group-heading')) {
+      if (publication.matches('article.publication')) {
+        publication.classList.add('expandable-publication', 'coauthored-publication');
+        publication.setAttribute('tabindex', '0');
+        publication.setAttribute('aria-expanded', 'false');
+        const authors = publication.querySelector('.authors');
+        const journal = publication.querySelector('.journal');
+        const firstAuthor = authors.textContent.split(',')[0].trim();
+        const surname = compoundSurnames.get(firstAuthor) ??
+          firstAuthor.split(/\s+/).filter((part) => !/^[A-Z]\.?$/.test(part)).at(-1);
+        const preview = document.createElement('p');
+        preview.className = 'authors-preview';
+        preview.textContent = `${surname} et al.`;
+        if (journal) {
+          const citation = document.createElement('span');
+          citation.className = 'citation-preview';
+          citation.textContent = ` · ${journal.textContent.trim()}`;
+          preview.append(citation);
+        }
+        authors.before(preview);
+      }
+      publication = publication.nextElementSibling;
+    }
+
+    const expandableCards = [...document.querySelectorAll('.expandable-publication')];
+    const setExpandedCard = (cardToExpand) => {
+      expandableCards.forEach((card) => {
+        const expanded = card === cardToExpand;
+        card.classList.toggle('is-expanded', expanded);
+        card.setAttribute('aria-expanded', String(expanded));
+      });
+      document.body.classList.toggle('publication-expanded', cardToExpand !== null);
+    };
+
+    expandableCards.forEach((card) => {
+      card.addEventListener('click', (event) => {
+        const titleLink = event.target.closest('.pub-content h3 a');
+        if (titleLink) {
+          if (card.classList.contains('is-expanded')) return;
+          event.preventDefault();
+          setExpandedCard(card);
+          return;
+        }
+        if (event.target.closest('a')) return;
+        setExpandedCard(card.classList.contains('is-expanded') ? null : card);
+      });
+
+      card.addEventListener('keydown', (event) => {
+        if (event.target.closest('a')) return;
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          setExpandedCard(card.classList.contains('is-expanded') ? null : card);
+        }
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      const expandedCard = expandableCards.find((card) => card.classList.contains('is-expanded'));
+      if (expandedCard && !expandedCard.contains(event.target)) {
+        setExpandedCard(null);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        const expandedCard = expandableCards.find((card) => card.classList.contains('is-expanded'));
+        if (expandedCard) {
+          setExpandedCard(null);
+          expandedCard.focus();
+        }
+      }
+    });
+
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>

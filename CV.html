@@ -341,6 +341,16 @@
       font-size: .88rem;
     }
 
+    .project-source {
+      display: inline-block;
+      margin-top: 9px;
+      color: var(--accent);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .project-source:hover { text-decoration: underline; }
+
     /* PUBLICATIONS */
 
     .publication-group {
@@ -394,6 +404,289 @@
 
     .more-publications:hover { text-decoration: underline; }
 
+    /* CV DASHBOARD AND EXPERIENCE DETAILS */
+
+    .page-intro {
+      padding: 66px 0 42px;
+      background:
+        linear-gradient(115deg, rgba(20, 34, 56, .74), transparent 68%),
+        radial-gradient(ellipse at 87% 22%, rgba(139, 215, 255, .13), transparent 26rem);
+    }
+
+    .page-intro h1 {
+      max-width: 760px;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+    }
+
+    .page-intro h1 em { color: var(--warm); font-style: normal; }
+
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 37px;
+    }
+
+    .dashboard-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      min-height: 150px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(16, 26, 44, .82);
+    }
+
+    .dashboard-stat.is-clickable {
+      border: 1px solid var(--line);
+      appearance: none;
+      border-radius: 8px;
+      background: rgba(16, 26, 44, .82);
+      color: inherit;
+      text-align: left;
+      text-decoration: none;
+      font: inherit;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .dashboard-stat.is-clickable:hover {
+      border-color: rgba(139, 215, 255, .55);
+      background: #142238;
+    }
+
+    .dashboard-stat.is-clickable:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .dashboard-stat .stat-action {
+      margin-top: auto;
+      padding-top: 13px;
+      color: var(--accent);
+      font-size: .73rem;
+      font-weight: 650;
+    }
+
+    .dashboard-stat strong {
+      display: block;
+      color: var(--warm);
+      font-size: 2.45rem;
+      line-height: 1;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dashboard-stat > span {
+      display: block;
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: .79rem;
+    }
+
+    .dashboard-stat span[data-fr],
+    .publication-count span[data-fr] { display: none; }
+
+    .download-link {
+      gap: 12px;
+      margin-top: 29px;
+      padding: 15px 22px;
+      border-color: var(--warm);
+      background: var(--warm);
+      color: #141a22;
+      font-size: .98rem;
+      font-weight: 750;
+    }
+
+    .download-link:hover {
+      background: #f7d8a9;
+      border-color: #f7d8a9;
+    }
+
+    .education-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .education-item {
+      padding-left: 15px;
+      border-left: 2px solid var(--accent);
+    }
+
+    .education-item h3 {
+      margin: 0;
+      font-size: .95rem;
+      line-height: 1.4;
+    }
+
+    .education-item p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .experience-trigger {
+      width: 100%;
+      min-height: 128px;
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(16, 26, 44, .96), rgba(13, 22, 38, .82));
+      color: var(--ink);
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      transition: border-color .2s ease, transform .2s ease, background .2s ease;
+    }
+
+    .experience-trigger:hover,
+    .experience-trigger:focus-visible {
+      border-color: rgba(139, 215, 255, .58);
+      background: #142238;
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .experience-trigger h3 {
+      margin: 0;
+      font-size: .96rem;
+      line-height: 1.4;
+    }
+
+    .experience-trigger .date { display: block; margin-top: 7px; }
+
+    .experience-trigger .institution {
+      display: block;
+      margin: 8px 0 0;
+      font-size: .82rem;
+    }
+
+    .experience-trigger .open-hint {
+      float: right;
+      color: var(--accent);
+      font-size: .78rem;
+    }
+
+    .experience-dialog {
+      width: min(680px, calc(100% - 32px));
+      max-height: min(82vh, 760px);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid rgba(190, 211, 245, .24);
+      border-radius: 10px;
+      background: #101a2c;
+      color: var(--ink);
+      box-shadow: 0 24px 90px rgba(0, 0, 0, .58);
+    }
+
+    .experience-dialog::backdrop { background: rgba(3, 7, 14, .78); backdrop-filter: blur(5px); }
+
+    .dialog-content { padding: 28px clamp(22px, 5vw, 42px) 36px; }
+
+    .dialog-close {
+      display: block;
+      margin: 0 0 22px auto;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 7px 11px;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: .82rem;
+      cursor: pointer;
+    }
+
+    .dialog-close:hover { border-color: var(--accent); color: var(--accent); }
+
+    .dialog-content h3 { margin: 0; font-size: 1.25rem; line-height: 1.4; }
+    .dialog-content h4 { margin: 0; font-size: .96rem; line-height: 1.4; }
+    .dialog-content .night-card-title,
+    .dialog-content .code-card-title {
+      margin-bottom: 28px;
+      color: var(--warm);
+      font-size: 1.55rem;
+    }
+
+    .dialog-content .observing-section h4 {
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .dialog-content .code-section h4 {
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .dialog-content .code-keyword { color: var(--accent); }
+
+    .dialog-content .detail-date {
+      margin: 4px 0 14px;
+      color: var(--warm);
+      font-size: .86rem;
+      font-weight: 600;
+    }
+
+    .dialog-content .institution {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .dialog-content .research-title {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .dialog-content ul { margin: 0; padding-left: 20px; color: #c4cee0; }
+    .dialog-content li { margin: 10px 0; }
+    .dialog-content li > strong:first-child { color: var(--accent); }
+
+    .detail-section + .detail-section {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .publication-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      background: rgba(16, 26, 44, .72);
+    }
+
+    .publication-counts { display: flex; flex-wrap: wrap; gap: 24px 40px; }
+    .publication-count strong { display: block; color: var(--warm); font-size: 1.8rem; line-height: 1.1; }
+    .publication-count span { color: var(--muted); font-size: .8rem; }
+
+    .publication-summary .more-publications { flex: 0 0 auto; margin: 0; }
+
+    @media (max-width: 760px) {
+      .dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .education-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .experience-grid { grid-template-columns: 1fr; }
+      .publication-summary { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      .dashboard-stat { padding: 18px; }
+      .dashboard-stat strong { font-size: 2rem; }
+      .publication-counts { gap: 18px 26px; }
+      .education-list { grid-template-columns: 1fr; gap: 16px; }
+    }
+
     /* CONFERENCES */
 
     .conference-list {
@@ -404,23 +697,53 @@
     .conference {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 15px;
-      padding: 14px 18px;
-      background: rgba(16, 26, 44, .58);
+      align-items: center;
+      gap: 22px;
+      padding: 16px 19px;
+      background: rgba(16, 26, 44, .78);
       border: 1px solid var(--line);
-      border-radius: 9px;
+      border-radius: 8px;
     }
 
-    .conference strong {
-      font-size: .9rem;
+    .conference-main { min-width: 0; }
+
+    .conference h3 {
+      margin: 0;
+      font-size: .92rem;
       font-weight: 650;
+      line-height: 1.4;
     }
 
-    .conference span {
+    .conference-place {
+      margin: 5px 0 0;
       color: var(--muted);
       font-size: .82rem;
+    }
+
+    .conference-meta {
+      display: flex;
+      flex: 0 0 205px;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+    }
+
+    .conference-type {
+      padding: 4px 8px;
+      border: 1px solid rgba(139, 215, 255, .28);
+      border-radius: 4px;
+      background: rgba(139, 215, 255, .08);
+      color: var(--accent);
+      font-size: .74rem;
+      line-height: 1.35;
       text-align: right;
+    }
+
+    .conference time {
+      color: var(--warm);
+      font-size: .78rem;
+      font-weight: 650;
+      white-space: nowrap;
     }
 
     /* FOOTER */
@@ -476,11 +799,17 @@
       }
 
       .conference {
+        align-items: flex-start;
         flex-direction: column;
-        gap: 3px;
+        gap: 10px;
       }
 
-      .conference span { text-align: left; }
+      .conference-meta {
+        flex: auto;
+        align-items: flex-start;
+      }
+
+      .conference-type { text-align: left; }
 
       footer { font-size: .78rem; }
     }
@@ -510,10 +839,9 @@
       <a class="brand" href="index.html">PIERRE LARUE</a>
 
       <nav class="links" aria-label="Main navigation">
-        <a href="index.html"><span data-en>Profile</span><span data-fr>Profil</span></a>
-        <a href="publications.html" class="active"><span data-en>Publications</span><span data-fr>Publications</span></a>
-        <a href="CV.html">CV</a>
-        <a href="contact.html"><span data-en>Contact</span><span data-fr>Contact</span></a>
+        <a href="index.html#about"><span data-en>Profile</span><span data-fr>Profil</span></a>
+        <a href="publications.html"><span data-en>Publications</span><span data-fr>Publications</span></a>
+        <a href="CV.html" class="active">CV</a>
         <button class="lang" id="langToggle" type="button" aria-label="Switch language">FR</button>
       </nav>
     </div>
@@ -525,35 +853,19 @@
   <section class="page-intro">
     <div class="wrap">
 
-      <h1>
-        <span data-en>Curriculum vitae</em></span>
-        <span data-fr>Curriculum vitae</em></span>
-      </h1>
+      <h1><span data-en>Curriculum <em>Vitae</em></span><span data-fr>Curriculum <em>Vitae</em></span></h1>
 
-      <p class="intro-text">
-        <span data-en>
-          Astrophysicist specialising in exoplanet detection around active M dwarfs,
-          with experience in high-resolution spectroscopy, radial-velocity analysis,
-          scientific computing and interdisciplinary research.
-        </span>
-        <span data-fr>
-          Astrophysicien spécialisé dans la détection d’exoplanètes autour de naines M
-          actives, avec une expérience en spectroscopie à haute résolution, analyse
-          des vitesses radiales, calcul scientifique et recherche interdisciplinaire.
-        </span>
-      </p>
-
-      <div class="intro-meta">
-        <span>Grenoble, France</span>
-        <a href="mailto:pierrelarue.contact@gmail.com">pierrelarue.contact@gmail.com</a>
+      <div class="dashboard-stats" aria-label="Career highlights">
+        <a class="dashboard-stat is-clickable" href="publications.html"><strong>4</strong><span><span data-en>First-author papers</span><span data-fr>Publications en premier auteur</span></span><span class="stat-action"><span data-en>View publications ↗</span><span data-fr>Voir les publications ↗</span></span></a>
+        <a class="dashboard-stat is-clickable" href="publications.html"><strong>18</strong><span><span data-en>Co-authored papers</span><span data-fr>Publications en co-auteur</span></span><span class="stat-action"><span data-en>View publications ↗</span><span data-fr>Voir les publications ↗</span></span></a>
+        <button class="dashboard-stat is-clickable dashboard-detail-trigger" type="button" data-template="night-details" aria-haspopup="dialog" aria-controls="experienceDialog"><strong>30</strong><span><span data-en>Observing nights</span><span data-fr>Nuits d’observation</span></span><span class="stat-action"><span data-en>View breakdown ↗</span><span data-fr>Voir le détail ↗</span></span></button>
+        <button class="dashboard-stat is-clickable dashboard-detail-trigger" type="button" data-template="code-details" aria-haspopup="dialog" aria-controls="experienceDialog"><strong>2</strong><span><span data-en>Community-shared codes</span><span data-fr>Codes partagés avec la communauté</span></span><span class="stat-action"><span data-en>Explore codes ↗</span><span data-fr>Découvrir les codes ↗</span></span></button>
       </div>
 
-      
-      <a class="download-link" href="Pierre_LARUE_CV.pdf" target="_blank">
+      <a class="download-link" href="Pierre_LARUE_CV.pdf" target="_blank" rel="noopener">
         <span data-en>Download PDF CV ↗</span>
         <span data-fr>Télécharger le CV PDF ↗</span>
       </a>
-      
 
     </div>
   </section>
@@ -571,58 +883,23 @@
         <span class="section-index">01</span>
       </div>
 
-      <div class="timeline">
-
-        <article class="timeline-item">
-          <div class="timeline-top">
-            <h3>Ph.D. in Astrophysics</h3>
-            <span class="date">Oct 2022 – Dec 2025</span>
-          </div>
-          <p class="institution">Université Grenoble Alpes — Grenoble, France</p>
-          <p class="description">
-            <span data-en>
-              Search for exoplanets by radial velocity around active M dwarfs:
-              chromaticity of the stellar activity signal and mitigation strategies.
-            </span>
-            <span data-fr>
-              Recherche d’exoplanètes par vitesses radiales autour de naines M actives :
-              chromaticité du signal d’activité stellaire et stratégies de correction.
-            </span>
-          </p>
+      <div class="education-list">
+        <article class="education-item">
+          <h3><span data-en>Ph.D. in Astrophysics</span><span data-fr>Doctorat en astrophysique</span></h3>
+          <p>2022–2025 · Université Grenoble Alpes</p>
         </article>
-
-        <article class="timeline-item">
-          <div class="timeline-top">
-            <h3>Master's Degree in Astrophysics</h3>
-            <span class="date">Sep 2021 – Jul 2022</span>
-          </div>
-          <p class="institution">Université Grenoble Alpes — Grenoble, France</p>
+        <article class="education-item">
+          <h3><span data-en>Master’s in Fundamental Physics & Astrophysics</span><span data-fr>Master en physique fondamentale et astrophysique</span></h3>
+          <p>2020–2022 · Université Grenoble Alpes</p>
         </article>
-
-        <article class="timeline-item">
-          <div class="timeline-top">
-            <h3>First year of Master's studies in Fundamental Physics</h3>
-            <span class="date">Sep 2020 – Jul 2021</span>
-          </div>
-          <p class="institution">Université Grenoble Alpes — Grenoble, France</p>
+        <article class="education-item">
+          <h3><span data-en>B.S. in Physics</span><span data-fr>Licence de physique</span></h3>
+          <p>2019–2020 · Université Grenoble Alpes</p>
         </article>
-
-        <article class="timeline-item">
-          <div class="timeline-top">
-            <h3>B.S. in Physics</h3>
-            <span class="date">Sep 2019 – Jul 2020</span>
-          </div>
-          <p class="institution">Université Grenoble Alpes — Grenoble, France</p>
+        <article class="education-item">
+          <h3><span data-en>University Technology Diploma in Physical Measurements</span><span data-fr>DUT Mesures physiques</span></h3>
+          <p>2017–2019 · Université Grenoble Alpes</p>
         </article>
-
-        <article class="timeline-item">
-          <div class="timeline-top">
-            <h3>University Technology Diploma (DUT) in Physical Measurements</h3>
-            <span class="date">Sep 2017 – Jul 2019</span>
-          </div>
-          <p class="institution">Université Grenoble Alpes — Grenoble, France</p>
-        </article>
-
       </div>
     </section>
 
@@ -636,196 +913,148 @@
         <span class="section-index">02</span>
       </div>
 
-      <div class="timeline">
-
-        <article class="timeline-item">
-          <div class="timeline-top">
-            <h3>
-              <span data-en>Volunteer Researcher in Ecology</span>
-              <span data-fr>Chercheur bénévole en écologie</span>
-            </h3>
-            <span class="date">Mar 2026 – Jun 2026</span>
-          </div>
-          <p class="institution">
-            La Selva Biological Station, Organization for Tropical Studies (OTS)
-            — Sarapiquí, Costa Rica
-          </p>
-          <ul>
-            <li>
-              <span data-en>
-                Spatial and statistical analysis of monkey and frog species using
-                R, QGIS and QField, from field data acquisition to scientific publication.
-              </span>
-              <span data-fr>
-                Analyses spatiales et statistiques de différentes espèces de singes
-                et de grenouilles avec R, QGIS et QField, de l'acquisition des données
-                sur le terrain à la publication scientifique.
-              </span>
-            </li>
-          </ul>
-        </article>
-
-        <article class="timeline-item">
-          <div class="timeline-top">
-            <h3>
-              <span data-en>Ph.D. Researcher in Astrophysics — Stellar activity and exoplanets around M dwarfs</span>
-              <span data-fr>Doctorant en astrophysique — Activité stellaire et exoplanètes autour des naines M</span>
-            </h3>
-            <span class="date">Oct 2022 – Dec 2025</span>
-          </div>
-          <p class="institution">
-            Institut de Planétologie et d’Astrophysique de Grenoble (IPAG),
-            Université Grenoble Alpes — Grenoble, France
-          </p>
-          <ul>
-            <li>
-              <span data-en>
-                Conducted doctoral research on the detection of exoplanets using
-                radial velocities around active M dwarfs in the solar neighbourhood.
-              </span>
-              <span data-fr>
-                Recherche doctorale sur la détection d’exoplanètes par vitesses radiales
-                autour de naines M actives du voisinage solaire.
-              </span>
-            </li>
-            <li>
-              <span data-en>
-                Contributed to international observing and research collaborations
-                involving NIRPS, HARPS, SPIRou and SOPHIE.
-              </span>
-              <span data-fr>
-                Participation à des collaborations internationales d'observation et
-                de recherche impliquant NIRPS, HARPS, SPIRou et SOPHIE.
-              </span>
-            </li>
-            <li>
-              <span data-en>
-                Developed and applied advanced radial-velocity analysis methods:
-                Gaussian Processes, MCMC, Nested Sampling and genetic algorithms;
-                and tools including LBL and FENRIR.
-              </span>
-              <span data-fr>
-                Développement et application de méthodes avancées d'analyse des vitesses
-                radiales : processus gaussiens, MCMC, Nested Sampling et algorithmes
-                génétiques ; utilisation des outils LBL et FENRIR.
-              </span>
-            </li>
-            <li>
-              <span data-en>
-                Developed Python and Bash methods for scientific analysis and
-                data-reduction pipelines.
-              </span>
-              <span data-fr>
-                Développement de méthodes Python et Bash pour l'analyse scientifique
-                et les pipelines de réduction de données.
-              </span>
-            </li>
-            <li>
-              <span data-en>
-                Participated in observing campaigns at the Observatoire de
-                Haute-Provence (France) and La Silla Observatory (Chile).
-              </span>
-              <span data-fr>
-                Participation à des campagnes d'observation à l'Observatoire de
-                Haute-Provence (France) et à l'observatoire de La Silla (Chili).
-              </span>
-            </li>
-          </ul>
-        </article>
-
-        <article class="timeline-item">
-          <div class="timeline-top">
-            <h3>
-              <span data-en>Undergraduate Teaching Assistant — Physics</span>
-              <span data-fr>Moniteur d'enseignement — Physique</span>
-            </h3>
-            <span class="date">Oct 2022 – Jun 2023</span>
-          </div>
-          <p class="institution">Université Grenoble Alpes — Grenoble, France</p>
-          <ul>
-            <li>
-              <span data-en>
-                Led lectures, tutorials and laboratory sessions in geometrical optics
-                and Newtonian mechanics.
-              </span>
-              <span data-fr>
-                Encadrement de cours, travaux dirigés et travaux pratiques en optique
-                géométrique et mécanique newtonienne.
-              </span>
-            </li>
-          </ul>
-        </article>
-
-        <article class="timeline-item">
-          <div class="timeline-top">
-            <h3>
-              <span data-en>Research Intern — Gravitational-wave physics for the Einstein Telescope</span>
-              <span data-fr>Stage de recherche — Physique des ondes gravitationnelles pour l'Einstein Telescope</span>
-            </h3>
-            <span class="date">Mar 2022 – Jun 2022</span>
-          </div>
-          <p class="institution">
-            Laboratoire d’Annecy de Physique des Particules (LAPP) — Annecy, France
-          </p>
-          <ul>
-            <li>
-              <span data-en>
-                Developed Python and Bash code to simulate black-hole and neutron-star
-                mergers and analyse gravitational-wave detector data.
-              </span>
-              <span data-fr>
-                Développement de code Python et Bash pour simuler des fusions de trous
-                noirs et d'étoiles à neutrons et analyser les données de détecteurs
-                d'ondes gravitationnelles.
-              </span>
-            </li>
-          </ul>
-        </article>
-
-        <article class="timeline-item">
-          <div class="timeline-top">
-            <h3>
-              <span data-en>Research Intern — Particle physics and neutron-to-hidden-neutron oscillations</span>
-              <span data-fr>Stage de recherche — Physique des particules et oscillations neutron-neutron caché</span>
-            </h3>
-            <span class="date">Jun 2021 – Jul 2021</span>
-          </div>
-          <p class="institution">
-            Laboratoire de Physique Subatomique et de Cosmologie (LPSC)
-            & Institut Laue Langevin (ILL) — Grenoble, France
-          </p>
-          <ul>
-            <li>
-              <span data-en>
-                Performed theoretical calculations and Python simulations in quantum mechanics.
-              </span>
-              <span data-fr>
-                Réalisation de calculs théoriques et de simulations Python en mécanique quantique.
-              </span>
-            </li>
-            <li>
-              <span data-en>
-                Contributed to the design, setup and data analysis of an experiment
-                involving ultra-cold neutrons at the ILL facility.
-              </span>
-              <span data-fr>
-                Participation à la conception, à la mise en place et à l'analyse
-                des données d'une expérience utilisant des neutrons ultrafroids à l'ILL.
-              </span>
-            </li>
-          </ul>
-        </article>
-
-        <article class="timeline-item">
-          <div class="timeline-top">
-            <h3>R&D Technician</h3>
-            <span class="date">Sep 2018 – Jul 2019</span>
-          </div>
-          <p class="institution">Becton, Dickinson and Company — Pont-de-Claix, France</p>
-        </article>
-
+      <div class="experience-grid">
+        <button class="experience-trigger" type="button" data-template="exp-ecology" aria-haspopup="dialog"><span class="open-hint"><span data-en>Details ↗</span><span data-fr>Détails ↗</span></span><h3><span data-en>Volunteer Researcher in Ecology</span><span data-fr>Chercheur bénévole en écologie</span></h3><span class="date">Mar 2026 – Jun 2026</span><span class="institution">OTS · La Selva Biological Station · Costa Rica</span></button>
+        <button class="experience-trigger" type="button" data-template="exp-phd" aria-haspopup="dialog"><span class="open-hint"><span data-en>Details ↗</span><span data-fr>Détails ↗</span></span><h3><span data-en>Doctoral Researcher in Astrophysics</span><span data-fr>Doctorant en astrophysique</span></h3><span class="date">Oct 2022 – Dec 2025</span><span class="institution">IPAG · Université Grenoble Alpes</span></button>
+        <button class="experience-trigger" type="button" data-template="exp-teaching" aria-haspopup="dialog"><span class="open-hint"><span data-en>Details ↗</span><span data-fr>Détails ↗</span></span><h3><span data-en>Teaching Assistant &amp; Outreach</span><span data-fr>Enseignement et médiation scientifique</span></h3><span class="date">2023 – 2024</span><span class="institution">Université Grenoble Alpes · France</span></button>
+        <button class="experience-trigger" type="button" data-template="exp-gw" aria-haspopup="dialog"><span class="open-hint"><span data-en>Details ↗</span><span data-fr>Détails ↗</span></span><h3><span data-en>Research Intern · Gravitational-wave physics</span><span data-fr>Stage de recherche · Ondes gravitationnelles</span></h3><span class="date">Mar 2022 – Jun 2022</span><span class="institution">LAPP · Annecy, France</span></button>
+        <button class="experience-trigger" type="button" data-template="exp-neutron" aria-haspopup="dialog"><span class="open-hint"><span data-en>Details ↗</span><span data-fr>Détails ↗</span></span><h3><span data-en>Research Intern · Particle physics</span><span data-fr>Stage de recherche · Physique des particules</span></h3><span class="date">Jun 2021 – Jul 2021</span><span class="institution">LPSC · Institut Laue Langevin · Grenoble</span></button>
+        <button class="experience-trigger" type="button" data-template="exp-bd" aria-haspopup="dialog"><span class="open-hint"><span data-en>Details ↗</span><span data-fr>Détails ↗</span></span><h3><span data-en>R&D Technician</span><span data-fr>Technicien R&D</span></h3><span class="date">Sep 2018 – Jul 2019</span><span class="institution">Becton, Dickinson and Company · France</span></button>
       </div>
     </section>
+
+    <dialog class="experience-dialog" id="experienceDialog" aria-label="Details">
+      <div class="dialog-content" id="dialogContent"></div>
+    </dialog>
+
+    <template id="exp-phd-details">
+      <button class="dialog-close" type="button"><span data-en>Close</span><span data-fr>Fermer</span></button>
+      <h3><span data-en>Doctoral Researcher in Astrophysics</span><span data-fr>Chercheur doctoral en astrophysique</span></h3>
+      <p class="detail-date"><em>Oct 2022 – Dec 2025</em></p>
+      <p class="institution"><em>Institut de Planétologie et d’Astrophysique de Grenoble (IPAG)</em><br><em>Université Grenoble Alpes (UGA) — Grenoble, France</em></p>
+      <p class="research-title"><em>“Search for exoplanets by radial velocity around active M dwarfs: chromaticity of the stellar activity signal and mitigation strategies”</em></p>
+      <ul>
+        <li><strong>Precision Radial Velocity:</strong> Extracted and analyzed radial-velocity (RV) time series from high-resolution spectra obtained with SPIRou, NIRPS, HARPS and SOPHIE. Used the <strong>APERO</strong> pipeline (<em>Cook et al., 2022</em>) for NIRPS and SPIRou data. Applied and contributed to the development of the Line-by-Line method (<strong>LBL</strong>, <em>Artigau et al., 2022</em>), collaborating with its development teams and contributing to its adaptation to different spectrographs through collaborations and visits to UdeM (Montréal), IRAP (Toulouse) and the Geneva Observatory.</li>
+        <li><strong>Stellar activity:</strong> Investigated the physical origin of stellar activity signals in M-dwarf RV measurements and their impact on exoplanet detections. Combined multi-wavelength observations with physically motivated spectral-line selection methods (<strong>VALSE</strong>, <em>Larue et al., 2025, 2026</em>), optical and near-infrared chromospheric indicators, and multidimensional Gaussian-process modeling (<strong>FENRIR</strong>, <em>Hara et al., 2025</em>).</li>
+        <li><strong>Method and code development:</strong> Developed and shared a stellar-activity analysis tool combining <strong>PHOENIX</strong> synthetic spectra and statistical methods (<strong>MCMC</strong>, nested sampling and genetic algorithms). Identified groups of spectral lines with opposite responses to stellar activity, revealing a new source of RV chromaticity and providing a diagnostic for characterizing stellar photospheric properties and mitigating activity-induced RV signals.</li>
+        <li><strong>Collaborative programs and projects:</strong> Led the NIRPS Activity Work Package within the instrument’s Guaranteed Time Observations (GTO) program, developing observing strategies for active stars and coordinating simultaneous NIRPS–HARPS observations. Contributed to Work Package 1 (WP1) activities within the NIRPS and SPIRou consortia, focused on the blind search for low-mass exoplanets around nearby stars. Contributed to preparation of the ANR-funded ORVET project, associated with development of the SOPHIE-Red instrument.</li>
+        <li><strong>Astronomical observations:</strong> Served as astronomer in charge during observing runs with NIRPS and HARPS at La Silla Observatory, Chile, and SOPHIE at Observatoire de Haute-Provence, France.</li>
+        <li><strong>Pipeline development:</strong> Independently developed an end-to-end LBL RV extraction pipeline for SOPHIE using Python and Bash. Deployed it on Laboratoire d’Astrophysique de Marseille (LAM) data servers and integrated it into the official SOPHIE RV extraction workflow, making it available to the wider scientific community.</li>
+        <li><strong>Instrument commissioning:</strong> Participated in NIRPS commissioning and discussions on instrument performance and data quality. Contributed to identifying abnormal instrumental signatures and adapting the LBL framework to NIRPS-specific instrumental characteristics. Co-authored the NIRPS first-light performance study.</li>
+      </ul>
+    </template>
+
+    <template id="exp-teaching-details">
+      <button class="dialog-close" type="button"><span data-en>Close</span><span data-fr>Fermer</span></button>
+      <h3><span data-en>Teaching Assistant &amp; Outreach</span><span data-fr>Enseignement et médiation scientifique</span></h3>
+      <p class="detail-date"><em>2023 – 2024</em></p>
+      <p class="institution"><em>Université Grenoble Alpes (UGA) — Grenoble, France</em></p>
+      <ul>
+        <li><strong>Teaching:</strong> Delivered 76 hours of undergraduate tutorials and practical classes in mechanics and geometrical optics.</li>
+        <li><strong>Student supervision and mentoring:</strong> Co-supervised an undergraduate research intern over a two-month project. Mentored two middle-school students during their work-experience placements.</li>
+        <li><strong>Scientific outreach:</strong> Led astronomy outreach activities for high-school students, presented research to young physics students, and contributed to science communication workshops organized for the opening of <em>Cosmocité</em>, a public science center.</li>
+      </ul>
+    </template>
+
+    <template id="exp-gw-details">
+      <button class="dialog-close" type="button"><span data-en>Close</span><span data-fr>Fermer</span></button>
+      <h3><span data-en>Research Intern — Gravitational-Wave Physics</span><span data-fr>Stage de recherche — Physique des ondes gravitationnelles</span></h3>
+      <p class="detail-date"><em>Mar – Jun 2022</em></p>
+      <p class="institution"><em>Laboratoire d’Annecy de Physique des Particules (LAPP) — Annecy, France</em></p>
+      <ul>
+        <li><strong>Time-series analysis and template matching:</strong> Investigated the null-stream method for estimating false-alarm rates in gravitational-wave detection, analyzing simulated signal time series with injected noise and applying template-matching techniques.</li>
+        <li><strong>Scientific programming and remote computing:</strong> Developed Python and Bash scripts and deployed them through SSH on remote HPC systems, building and running computational workflows for data simulation and analysis.</li>
+      </ul>
+    </template>
+
+    <template id="exp-neutron-details">
+      <button class="dialog-close" type="button"><span data-en>Close</span><span data-fr>Fermer</span></button>
+      <h3><span data-en>Research Intern — Particle and Nuclear Physics</span><span data-fr>Stage de recherche — Physique des particules et nucléaire</span></h3>
+      <p class="detail-date"><em>Jun – Jul 2021</em></p>
+      <p class="institution"><em>Laboratoire de Physique Subatomique et de Cosmologie (LPSC) — Grenoble, France</em></p>
+      <ul>
+        <li><strong>Physical modeling and numerical simulation:</strong> Performed quantum-mechanical and nuclear-physics calculations and developed a Python simulation of neutron-to-hidden-neutron oscillations.</li>
+        <li><strong>Experimental setup and instrumentation:</strong> Assembled and commissioned an ultracold-neutron detector experiment at the Institut Laue-Langevin (ILL).</li>
+      </ul>
+    </template>
+
+    <template id="exp-bd-details">
+      <button class="dialog-close" type="button"><span data-en>Close</span><span data-fr>Fermer</span></button>
+      <h3><span data-en>R&amp;D Technician</span><span data-fr>Technicien R&amp;D</span></h3>
+      <p class="detail-date"><em>Sep 2018 – Jul 2019</em></p>
+      <p class="institution"><em>Becton, Dickinson and Company — Pont-de-Claix, France</em></p>
+      <ul>
+        <li><strong>Experimental metrology and validation:</strong> Installed and commissioned a laser interferometer for silicone-layer characterization, then developed and validated a measurement protocol.</li>
+      </ul>
+    </template>
+
+    <template id="exp-ecology-details">
+      <button class="dialog-close" type="button"><span data-en>Close</span><span data-fr>Fermer</span></button>
+      <h3><span data-en>Volunteer Researcher in Ecology</span><span data-fr>Chercheur bénévole en écologie</span></h3>
+      <p class="detail-date"><em>Mar – Jun 2026</em></p>
+      <p class="institution"><em>Organization for Tropical Studies (OTS) — La Selva Biological Station, Costa Rica</em></p>
+      <ul>
+        <li><strong>Field research:</strong> Collected and quality-checked 1,135 georeferenced field observations over 181 km of transects using QField. Conducted spatial and statistical analyses using QField, R and QGIS. Submitted a research paper to <em>Global Ecology and Conservation</em>.</li>
+      </ul>
+    </template>
+
+    <template id="night-details"><button class="dialog-close" type="button"><span data-en>Close</span><span data-fr>Fermer</span></button><h3><span data-en>30 observing nights</span><span data-fr>30 nuits d’observation</span></h3><div class="detail-section"><h4><span data-en>NIRPS / HARPS · 8 nights · La Silla Observatory, Chile</span><span data-fr>NIRPS / HARPS · 8 nuits · Observatoire de La Silla, Chili</span></h4><ul><li><span data-en>High-resolution optical and near-infrared spectroscopy</span><span data-fr>Spectroscopie optique et proche infrarouge à haute résolution</span></li><li><span data-en>Exoplanet radial-velocity observations</span><span data-fr>Observations en vitesses radiales d’exoplanètes</span></li><li><span data-en>Observing with and coordinating across international instrument teams</span><span data-fr>Observation et coordination avec des équipes instrumentales internationales</span></li></ul></div><div class="detail-section"><h4><span data-en>SOPHIE · 14 nights · Observatoire de Haute-Provence, France</span><span data-fr>SOPHIE · 14 nuits · Observatoire de Haute-Provence, France</span></h4><ul><li><span data-en>High-resolution optical spectroscopy</span><span data-fr>Spectroscopie optique à haute résolution</span></li><li><span data-en>Radial-velocity monitoring and exoplanet detection</span><span data-fr>Suivi en vitesses radiales et détection d’exoplanètes</span></li><li><span data-en>Stellar-activity analysis with multi-instrument data</span><span data-fr>Analyse de l’activité stellaire à partir de données multi-instruments</span></li></ul></div></template>
+    <template id="code-details"><button class="dialog-close" type="button"><span data-en>Close</span><span data-fr>Fermer</span></button><h3><span data-en>Software shared with the community</span><span data-fr>Logiciels partagés avec la communauté</span></h3><div class="detail-section"><h4>VALSE</h4><p><span data-en>Software to reveal and mitigate stellar activity in radial-velocity data.</span><span data-fr>Logiciel pour révéler et atténuer l’activité stellaire dans les données de vitesses radiales.</span></p></div><div class="detail-section"><h4>SOPHIE-LBL</h4><p><span data-en>A line-by-line radial-velocity extraction pipeline.</span><span data-fr>Pipeline d’extraction des vitesses radiales par analyse ligne par ligne.</span></p></div></template>
+
+    <template id="code-details-v2">
+      <button class="dialog-close" type="button"><span data-en>Close</span><span data-fr>Fermer</span></button>
+      <h3 class="code-card-title"><span data-en>Software shared with the community</span><span data-fr>Logiciels partagés avec la communauté</span></h3>
+      <section class="detail-section code-section">
+        <h4>VALSE</h4>
+        <p><strong class="code-keyword"><span data-en>Stellar activity analysis:</span><span data-fr>Analyse de l’activité stellaire :</span></strong> <span data-en>Software to reveal and mitigate stellar activity in radial-velocity data.</span><span data-fr>Logiciel pour révéler et atténuer l’activité stellaire dans les données de vitesses radiales.</span></p>
+      </section>
+      <section class="detail-section code-section">
+        <h4>SOPHIE-LBL</h4>
+        <p><strong class="code-keyword"><span data-en>Radial-velocity extraction:</span><span data-fr>Extraction des vitesses radiales :</span></strong> <span data-en>A line-by-line radial-velocity extraction pipeline.</span><span data-fr>Pipeline d’extraction des vitesses radiales par analyse ligne par ligne.</span></p>
+      </section>
+    </template>
+
+    <template id="night-details-v2">
+      <button class="dialog-close" type="button"><span data-en>Close</span><span data-fr>Fermer</span></button>
+      <h3 class="night-card-title"><span data-en>Observing experience</span><span data-fr>Expérience d’observation</span></h3>
+      <section class="detail-section observing-section">
+        <h4>Astronomer in Charge — NIRPS and HARPS</h4>
+        <p class="detail-date">8 nights</p>
+        <p class="institution"><em>ESO 3.6 m Telescope — La Silla Observatory, Chile</em></p>
+        <ul>
+          <li><strong>Observing operations:</strong> Served as astronomer in charge during an eight-night observing run with NIRPS and HARPS, including simultaneous observations with both instruments.</li>
+          <li><strong>Observing program coordination:</strong> Coordinated priorities across several NIRPS Work Packages and HARPS programs, in collaboration with telescope operators.</li>
+        </ul>
+      </section>
+      <section class="detail-section observing-section">
+        <h4>Astronomer in Charge — SOPHIE</h4>
+        <p class="detail-date">14 nights</p>
+        <p class="institution"><em>1.93 m Telescope — Observatoire de Haute-Provence, France</em></p>
+        <ul>
+          <li><strong>Target selection and calibration:</strong> Oversaw the scientific execution of three observing runs (14 nights), including target prioritization, nightly calibration procedures, data-quality monitoring, and adaptation of observing strategies to weather conditions and program constraints.</li>
+          <li><strong>Program management:</strong> Coordinated ten scientific programs, two backup programs and additional service observations, balancing program constraints and priorities throughout each run.</li>
+        </ul>
+      </section>
+      <section class="detail-section observing-section">
+        <h4>Additional Observing Experience</h4>
+        <p class="detail-date">8 nights</p>
+        <p class="institution"><em>1.93 m Telescope — Observatoire de Haute-Provence, France</em></p>
+        <ul>
+          <li><strong>Instrument characterization:</strong> Observing internship focused on instrumental characterization and observing techniques.</li>
+        </ul>
+        <p class="institution"><em>IRAM 30-metre Telescope — Pico Veleta, Spain</em></p>
+        <ul>
+          <li><strong>Millimetre-wave observations:</strong> <em>Observing internship to conduct observations with the IRAM IRAM 30-metre Telescope — Pico Veleta, Spain</em>.</li>
+        </ul>
+      </section>
+    </template>
+
+    
+    
+    
+    
+    
+    
 
 
     <!-- TECHNICAL SKILLS -->
@@ -840,36 +1069,33 @@
       <div class="skills-grid">
 
         <div class="skill-card">
-          <h3><span data-en>Programming & scientific computing</span><span data-fr>Programmation et calcul scientifique</span></h3>
-          <p>Python · Bash · Data-reduction pipelines · Scientific data analysis</p>
+          <h3><span data-en>Programming</span><span data-fr>Programmation</span></h3>
+          <p>Python · Bash · Git · GitHub · R · Remote computing and HPC workflows (SSH) · Data processing pipeline development</p>
         </div>
 
         <div class="skill-card">
-          <h3><span data-en>Numerical methods</span><span data-fr>Méthodes numériques</span></h3>
-          <p>Gaussian Processes · MCMC · Nested Sampling · Genetic algorithms</p>
+          <h3><span data-en>Spectroscopic data analysis</span><span data-fr>Analyse des données spectroscopiques</span></h3>
+          <p>High-resolution optical and near-infrared spectroscopy · Precision RV extraction and analysis · LBL method · APERO pipeline · DACE database</p>
         </div>
 
         <div class="skill-card">
-          <h3><span data-en>Radial-velocity analysis</span><span data-fr>Analyse des vitesses radiales</span></h3>
-          <p>Line-by-line (LBL) · FENRIR · Activity modelling · Precision radial velocities</p>
+          <h3><span data-en>Instrumentation</span><span data-fr>Instrumentation</span></h3>
+          <p>NIRPS · HARPS · SOPHIE · SPIRou · Instrument commissioning and performance monitoring</p>
         </div>
 
         <div class="skill-card">
-          <h3><span data-en>Observational astronomy</span><span data-fr>Astronomie observationnelle</span></h3>
-          <p>
-            High-resolution optical and near-infrared spectroscopy ·
-            Spectroscopic data · Observing campaigns
-          </p>
+          <h3><span data-en>Observations</span><span data-fr>Observations</span></h3>
+          <p>Calibration procedures · Observing operations and program coordination · Instrumental data-quality assessment</p>
         </div>
 
         <div class="skill-card">
-          <h3><span data-en>Instruments</span><span data-fr>Instruments</span></h3>
-          <p>NIRPS · HARPS · SPIRou · SOPHIE</p>
+          <h3><span data-en>Statistical and numerical methods</span><span data-fr>Méthodes statistiques et numériques</span></h3>
+          <p>Multidimensional Gaussian Process modeling · MCMC · Nested sampling · Genetic algorithms · Generalized linear models</p>
         </div>
 
         <div class="skill-card">
-          <h3><span data-en>Ecological field research</span><span data-fr>Recherche de terrain en écologie</span></h3>
-          <p>R · QGIS · QField · Spatial analysis · Statistical analysis</p>
+          <h3><span data-en>Scientific communication</span><span data-fr>Communication scientifique</span></h3>
+          <p>LaTeX · Microsoft Office · Scientific writing · Presentations · Outreach</p>
         </div>
 
       </div>
@@ -916,133 +1142,28 @@
           </p>
         </article>
 
+        <article class="project">
+          <h3>SPIRou Legacy Survey (SLS)</h3>
+          <p>
+            The SPIRou Legacy Survey is a CFHT large program focused on detecting and
+            characterizing planetary systems around nearby M dwarfs, and studying how
+            stellar magnetic fields affect planet formation. Contributed to its blind
+            planet-search work package.
+          </p>
+        </article>
+
+        <article class="project">
+          <h3>NIRPS Guaranteed Time Observations (GTO)</h3>
+          <p>
+            A five-year, 720-night program to study planetary systems around M dwarfs
+            through blind radial-velocity searches, mass and density measurements of
+            transiting planets, and high-resolution atmospheric spectroscopy. Led the
+            NIRPS Activity Work Package, developing active-star observing strategies
+            and coordinating simultaneous NIRPS–HARPS observations.
+          </p>
+        </article>
+
       </div>
-    </section>
-
-
-    <!-- PUBLICATIONS -->
-
-    <section class="cv-section" id="publications">
-
-      <div class="section-heading">
-        <h2><span data-en>Selected publications</span><span data-fr>Publications sélectionnées</span></h2>
-        <span class="section-index">05</span>
-      </div>
-
-      <div class="publication-group">
-        <h3><span data-en>First-author publications</span><span data-fr>Publications en premier auteur</span></h3>
-
-        <div class="publication-list">
-
-          <article class="publication-item">
-            <p>
-              <strong>Larue & Roux-Fouillet (2026, under review).</strong>
-              “Widespread occurrence of Dendrobates auratus at La Selva Biological
-              Station reveals contrasting habitat associations.”
-              <em>Global Ecology and Conservation.</em>
-            </p>
-          </article>
-
-          <article class="publication-item">
-            <p>
-              <strong>Larue et al. (2026, accepted).</strong>
-              “Revisiting Gl 581 with NIRPS and HARPS: Stellar activity investigation,
-              updated orbital parameters, and improved planet detection limits.”
-              <em>Astronomy & Astrophysics.</em>
-            </p>
-          </article>
-
-          <article class="publication-item">
-            <p>
-              <strong>Larue (2025).</strong>
-              “Search for exoplanets by radial velocity around active M dwarfs:
-              chromaticity of the stellar activity signal and mitigation strategies.”
-              Ph.D. dissertation, Université Grenoble Alpes.
-              <a href="https://theses.hal.science/tel-05661995v1" target="_blank" rel="noopener">HAL</a>.
-            </p>
-          </article>
-
-          <article class="publication-item">
-            <p>
-              <strong>Larue et al. (2025).</strong>
-              “Chromaticity of stellar activity in radial velocities — Anti-correlated
-              families of lines on the M dwarf EV Lac with SPIRou and SOPHIE.”
-              <em>Astronomy & Astrophysics.</em>
-              <a href="https://doi.org/10.1051/0004-6361/202554963" target="_blank" rel="noopener">DOI</a>.
-            </p>
-          </article>
-
-        </div>
-      </div>
-
-      <div class="publication-group">
-        <h3><span data-en>Selected co-authored publications</span><span data-fr>Publications en collaboration (sélection)</span></h3>
-
-        <div class="publication-list">
-
-          <article class="publication-item">
-            <p>
-              <strong>Stefanov et al. (2026, submitted).</strong>
-              “Temperature responses of spectral lines as an activity tracer in radial velocities.”
-              <em>Astronomy & Astrophysics.</em>
-            </p>
-          </article>
-
-          <article class="publication-item">
-            <p>
-              <strong>Suárez Mascareño et al. (2025).</strong>
-              “Diving into the planetary system of Proxima with NIRPS: Breaking the
-              metre per second barrier in the infrared.”
-              <em>Astronomy & Astrophysics</em>
-            </p>
-          </article>
-
-          <article class="publication-item">
-            <p>
-              <strong>Charpentier et al. (2025).</strong>
-              “SPIRou detects two planets around the nearby M4.5V star GJ 4274.”
-            </p>
-          </article>
-
-          <article class="publication-item">
-            <p>
-              <strong>Bouchy et al. (2025).</strong>
-              “NIRPS joining HARPS at ESO 3.6 m: On-sky performance and science objectives.”
-              <em>Astronomy & Astrophysics</em>
-            </p>
-          </article>
-
-          <article class="publication-item">
-            <p>
-              <strong>Artigau et al. (2024).</strong>
-              “Measuring Sub-Kelvin Variations in Stellar Temperature with
-              High-resolution Spectroscopy.”
-              <em>Astronomy & Astrophysics.</em>
-            </p>
-          </article>
-
-          <article class="publication-item">
-            <p>
-              <strong>Pia Cortes-Zuleta et al. (2024).</strong>
-              “Gl 725A b: A potential super-Earth detected with SOPHIE and SPIRou
-              in an M dwarf binary system at 3.5 pc.”
-              <em>Astronomy & Astrophysics.</em>
-            </p>
-          </article>
-
-        </div>
-
-        <a class="more-publications" href="publications.html">
-          <span data-en>View dedicated publication page ↗</span>
-          <span data-fr>Voir la page dédiée aux publications ↗</span>
-        </a>
-
-        <p class="institution">
-          <span data-en>Co-author of 12 additional papers.</span>
-          <span data-fr>Co-auteur de 12 autres publications.</span>
-        </p>
-      </div>
-
     </section>
 
 
@@ -1058,23 +1179,113 @@
       <div class="conference-list">
 
         <div class="conference">
-          <strong>EPRV 6</strong>
-          <span>Porto, Portugal · Jun 2025 · Poster and plenary-session presentation</span>
+          <div class="conference-main">
+            <h3>Final project presentation</h3>
+            <p class="conference-place">La Selva Biological Station · Costa Rica</p>
+          </div>
+          <div class="conference-meta">
+            <span class="conference-type">Invited Seminar</span>
+            <time datetime="2026-06">June 2026</time>
+          </div>
         </div>
 
         <div class="conference">
-          <strong>Exoplanets 5</strong>
-          <span>Leiden, Netherlands · Jun 2024 · Poster and parallel-session presentation</span>
+          <div class="conference-main">
+            <h3>Invited Seminar at IRAP</h3>
+            <p class="conference-place">Toulouse · France</p>
+          </div>
+          <div class="conference-meta">
+            <span class="conference-type">Invited seminar</span>
+            <time datetime="2025-12">December 2025</time>
+          </div>
         </div>
 
         <div class="conference">
-          <strong>SF2A</strong>
-          <span>Marseille, France · Jun 2024 · Parallel-session presentation</span>
+          <div class="conference-main">
+            <h3>NIRPS Science Meeting</h3>
+            <p class="conference-place">Grenoble · France</p>
+          </div>
+          <div class="conference-meta">
+            <span class="conference-type">Oral presentation</span>
+            <time datetime="2025-11">November 2025</time>
+          </div>
         </div>
 
         <div class="conference">
-          <strong>Exosystème 4</strong>
-          <span>Lyon, France · Jan 2024 · Plenary-session presentation</span>
+          <div class="conference-main">
+            <h3>EPRV 6</h3>
+            <p class="conference-place">Porto · Portugal</p>
+          </div>
+          <div class="conference-meta">
+            <span class="conference-type">Plenary session + poster</span>
+            <time datetime="2025-07">July 2025</time>
+          </div>
+        </div>
+
+        <div class="conference">
+          <div class="conference-main">
+            <h3>NIRPS Science Meeting</h3>
+            <p class="conference-place">Montréal · Canada</p>
+          </div>
+          <div class="conference-meta">
+            <span class="conference-type">Oral presentation</span>
+            <time datetime="2024-10">October 2024</time>
+          </div>
+        </div>
+
+        <div class="conference">
+          <div class="conference-main">
+            <h3>Exoplanets 5</h3>
+            <p class="conference-place">Leiden · Netherlands</p>
+          </div>
+          <div class="conference-meta">
+            <span class="conference-type">Parallel session + poster</span>
+            <time datetime="2024-06">June 2024</time>
+          </div>
+        </div>
+
+        <div class="conference">
+          <div class="conference-main">
+            <h3>SF2A</h3>
+            <p class="conference-place">Marseille · France</p>
+          </div>
+          <div class="conference-meta">
+            <span class="conference-type">Parallel session</span>
+            <time datetime="2024-06">June 2024</time>
+          </div>
+        </div>
+
+        <div class="conference">
+          <div class="conference-main">
+            <h3>Exosystème IV</h3>
+            <p class="conference-place">Lyon · France</p>
+          </div>
+          <div class="conference-meta">
+            <span class="conference-type">Plenary session</span>
+            <time datetime="2024-01">January 2024</time>
+          </div>
+        </div>
+
+        <div class="conference">
+          <div class="conference-main">
+            <h3>NIRPS Science Meeting</h3>
+            <p class="conference-place">Geneva · Switzerland</p>
+          </div>
+          <div class="conference-meta">
+            <span class="conference-type">Oral presentation</span>
+            <time datetime="2023-11">November 2023</time>
+          </div>
+        </div>
+
+        <div class="conference">
+          <div class="conference-main">
+            <h3>7th SPIRou SLS Science Meeting</h3>
+            <p class="conference-place">Château de Mons · France</p>
+          </div>
+          <div class="conference-meta">
+            <span class="conference-type">Oral presentation</span>
+            <time datetime="2023-09-27">September 2023</time>
+          </div>
         </div>
 
       </div>
@@ -1103,6 +1314,36 @@
 
   <script>
     const toggle = document.getElementById('langToggle');
+    const experienceDialog = document.getElementById('experienceDialog');
+    const dialogContent = document.getElementById('dialogContent');
+
+    document.querySelectorAll('.experience-trigger, .dashboard-detail-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const detailTemplateIds = {
+          'exp-phd': 'exp-phd-details',
+          'exp-teaching': 'exp-teaching-details',
+          'exp-gw': 'exp-gw-details',
+          'exp-neutron': 'exp-neutron-details',
+          'exp-bd': 'exp-bd-details',
+          'exp-ecology': 'exp-ecology-details',
+          'night-details': 'night-details-v2',
+          'code-details': 'code-details-v2'
+        };
+        const templateId = detailTemplateIds[trigger.dataset.template] || trigger.dataset.template;
+        const template = document.getElementById(templateId);
+        dialogContent.replaceChildren(template.content.cloneNode(true));
+        experienceDialog.showModal();
+        dialogContent.querySelector('.dialog-close').focus();
+      });
+    });
+
+    dialogContent.addEventListener('click', (event) => {
+      if (event.target.closest('.dialog-close')) experienceDialog.close();
+    });
+
+    experienceDialog.addEventListener('click', (event) => {
+      if (event.target === experienceDialog) experienceDialog.close();
+    });
 
     toggle.addEventListener('click', () => {
       const isFrench = document.body.classList.toggle('fr');

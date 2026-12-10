@@ -127,94 +127,20 @@
 
     .hero-art {
         position: relative;
-        min-height: 400px;
+      min-height: 440px;
         display: grid;
         place-items: center;
     }
 
-    .hero-art .orbit {
-        transform: scale(.88);
-    }
-
-    .orbit{width:min(100%,440px);aspect-ratio:1;border-radius:50%;position:relative;border:1px solid rgba(139,215,255,.24);background:radial-gradient(circle at 50% 50%,rgba(122,153,220,.15),rgba(12,22,40,.08) 48%,transparent 68%)}
-
-    /* Two circular orbital paths */
-    .orbit:before,
-    .orbit:after {
-        content:"";
-        position:absolute;
-        border:1px solid rgba(185,166,255,.25);
-        border-radius:50%;
-        transform:none;
-    }
-
-    .orbit:before {
-        inset:8%;
-    }
-
-    .orbit:after {
-        inset:25%;
-        border-color:rgba(139,215,255,.3);
-    }
-
-    /* Active red dwarf star */
-    .planet {
-        position:absolute;
-        width:108px;
-        height:108px;
-        border-radius:50%;
-        left:50%;
-        top:50%;
-        transform:translate(-50%,-50%);
-
-        background:radial-gradient(
-            circle at 30% 28%,
-            #ffc09a,
-            #e47c59 35%,
-            #bd5145 67%,
-            #792f38 100%
-        );
-        box-shadow:0 0 65px rgba(220,85,65,.3);
-    }
-
-    /* Three planets */
-    .moon {
-        position:absolute;
-        width:13px;
-        height:13px;
-        border-radius:50%;
-        left:50%;
-        transform:translateX(-50%);
-        box-shadow:0 0 15px rgba(139,215,255,.3);
-    }
-
-    /* Outer orbit — upper right */
-    .moon.m1 {
-        top:14%;
-        left:85%;
-        transform:translate(-50%,-50%);
-        background:#b9cce8;
-    }
-
-    /* Middle orbit — upper left */
-    .moon.m2 {
-        top:21%;
-        left:20%;
-        transform:translate(-50%,-50%);
-        background:#e6cba3;
-    }
-
-    /* Inner orbit — top */
-    .moon.m3 {
-        top:70%;
-        left:65%;
-        transform:translate(-50%,-50%);
-        background:#b9a6ff;
-    }
-
-    .star{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
-    .s1{top:15%;left:24%}.s2{top:76%;left:18%}.s3{top:67%;right:13%}.s4{top:35%;right:5%}.s5{bottom:8%;left:57%}
-    .art-label{position:absolute;bottom:3%;right:0;color:var(--muted);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+    .hero-visual{display:grid;align-content:center;justify-items:center;width:100%;max-width:560px}
+    .stellar-hero-star{display:block;width:min(100%,420px);height:auto;overflow:visible}
+    .hero-rv-curve{display:block;width:min(100%,500px);height:auto;margin-top:-12px;overflow:visible}
+    .hero-rv-axis{fill:none;stroke:rgba(190,211,245,.5);stroke-width:1.5}
+    .hero-rv-trace{fill:none;stroke:#8bd7ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .hero-rv-cursor{fill:#8bd7ff;stroke:var(--bg);stroke-width:2}
+    .hero-rv-axis-label{fill:#a8b6ce;font:600 16px Inter,"Segoe UI",sans-serif;letter-spacing:.5px}
+    .stellar-sphere-grid{pointer-events:none}
+    .stellar-latitude,.stellar-longitude{fill:none;stroke:rgba(255,255,255,.4);stroke-width:.8;vector-effect:non-scaling-stroke}
     section{padding:88px 0;border-top:1px solid var(--line)}
     #home{padding-bottom:32px}
     #research{padding-top:32px;padding-bottom:32px}
@@ -240,6 +166,7 @@
     .project:last-of-type{margin-bottom:0}
     .project-meta{color:var(--accent);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
     .project h3{font-size:1.45rem;margin:7px 0}
+    .project h3::after{content:" ↗";color:var(--accent);font-size:.72em;white-space:nowrap}
     .project p{color:var(--muted);margin:0;text-align:justify}
     .project-trigger{position:absolute;inset:0;z-index:1;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
     .project-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
@@ -255,10 +182,17 @@
     .research-detail-text{min-height:140px;margin-top:24px;color:#c4cee0}
     .stellar-rv-prose{color:#c4cee0;font-size:.92rem;line-height:1.7;text-align:justify}
     .stellar-rv-prose p{margin:0 0 14px;text-indent:1.25em}
+    .stellar-rv-prose a{color:var(--accent);text-decoration:underline;text-decoration-color:rgba(139,215,255,.5);text-underline-offset:2px}
+    .stellar-rv-prose a:hover{color:var(--ink)}
     .stellar-rv-middle{display:flow-root}
     .research-figure{margin:0 0 24px}
     .research-figure img{display:block;width:100%;max-width:720px;height:auto;min-height:180px;max-height:72vh;margin-inline:auto;aspect-ratio:16/9;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:rgba(8,13,25,.65)}
     .research-figure figcaption,.stellar-rv-animation-caption,.stellar-rv-comparison figcaption{margin-top:8px;color:var(--muted);font-size:.82rem}
+    .research-figure-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 0 26px}
+    .research-figure-row .research-figure{display:flex;min-width:0;margin:0;flex-direction:column}
+    .research-figure-row .research-figure img{width:100%;height:clamp(220px,28vw,360px);max-width:100%;min-height:0;max-height:none;aspect-ratio:auto;object-fit:contain}
+    .research-inline-trigger{padding:0;border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;text-decoration-color:rgba(139,215,255,.5);text-underline-offset:2px;cursor:pointer}
+    .research-inline-trigger:hover{color:var(--ink)}
     .stellar-rv-animation{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);align-items:center;gap:20px;margin:12px 0 26px;padding:18px;border:1px solid var(--line);border-radius:8px;background:#0b1424}
     .stellar-rv-animation svg{display:block;width:100%;height:auto}
     .stellar-rv-animation-caption{grid-column:1/-1;margin:0}
@@ -296,9 +230,10 @@
             .brand{font-size:.82rem}
           .stellar-rv-animation{grid-template-columns:1fr;gap:8px}
             .stellar-rv-comparison{float:none;width:100%;margin:16px 0 22px}
+            .research-figure-row{grid-template-columns:1fr}
         }
         @media(max-width:800px){
-            .hero{grid-template-columns:1fr;padding-top:65px;gap:20px}.hero-art{min-height:310px}.orbit{width:300px}
+            .hero{grid-template-columns:1fr;padding-top:65px;gap:20px}.hero-art{min-height:360px}
       .about-grid,.project{grid-template-columns:1fr;gap:24px}.cards{grid-template-columns:1fr 1fr}.section-head{display:block}.section-intro{margin-top:15px}
       .contact{display:block;padding:28px}.contact .btn{margin-top:20px}
     }
@@ -317,6 +252,69 @@
     });
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    function updateStellarGrid(star, phase) {
+      star.querySelectorAll('.stellar-longitude').forEach((line, index) => {
+        const longitude = phase * Math.PI * 2 * .8 - Math.PI / 2 + (index - 2) * Math.PI * 2 / 5;
+        const frontSide = Math.cos(longitude) > 0;
+        const points = [];
+
+        for (let step = 0; step <= 16; step += 1) {
+          const latitude = -Math.PI / 2 + step * Math.PI / 16;
+          const x = 210 + 118 * Math.sin(longitude) * Math.cos(latitude);
+          const y = 170 + 118 * Math.sin(latitude);
+          points.push(`${step ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`);
+        }
+
+        line.setAttribute('d', points.join(' '));
+        line.setAttribute('visibility', frontSide ? 'visible' : 'hidden');
+      });
+    }
+
+    const heroStar = document.querySelector('.stellar-hero-star');
+    const heroSpot = heroStar?.querySelector('.hero-stellar-spot');
+    const heroCurve = document.querySelector('.hero-rv-trace');
+    const heroCursor = document.querySelector('.hero-rv-cursor');
+    if (heroStar && heroSpot && heroCurve && heroCursor) {
+      const startedAt = performance.now();
+      const plotStart = 75;
+      const plotWidth = 510;
+      const baseline = 77;
+      const amplitude = 42;
+      const cycleDuration = 9000;
+      let currentCycle = -1;
+      let points = [];
+
+      function animateHeroStar(timestamp) {
+        const elapsed = timestamp - startedAt;
+        const cycle = Math.floor(elapsed / cycleDuration);
+        if (cycle !== currentCycle || !points.length) {
+          currentCycle = cycle;
+          points = [[plotStart, baseline]];
+        }
+
+        const phase = (elapsed % cycleDuration) / cycleDuration;
+        const spotVisible = phase < .5;
+        const crossing = spotVisible ? phase * 2 : 1;
+        const spotAngle = -Math.PI / 2 + Math.PI * crossing;
+        const spotX = 210 + 118 * Math.sin(spotAngle);
+        const spotWidth = Math.max(.06, Math.cos(spotAngle));
+        const rv = spotVisible ? -Math.sin(2 * Math.PI * crossing) : 0;
+        const chartX = plotStart + phase * plotWidth;
+        const chartY = baseline - rv * amplitude;
+
+        heroSpot.setAttribute('transform', `translate(${spotX.toFixed(2)} 170) scale(${spotWidth.toFixed(3)} 1) translate(-210 -170)`);
+        heroSpot.setAttribute('visibility', spotVisible ? 'visible' : 'hidden');
+        updateStellarGrid(heroStar, phase);
+        if (chartX > points[points.length - 1][0]) points.push([chartX, chartY]);
+        heroCurve.setAttribute('d', points.map((point, index) => `${index ? 'L' : 'M'}${point[0].toFixed(2)} ${point[1].toFixed(2)}`).join(' '));
+        heroCursor.setAttribute('cx', chartX.toFixed(2));
+        heroCursor.setAttribute('cy', chartY.toFixed(2));
+        requestAnimationFrame(animateHeroStar);
+      }
+
+      requestAnimationFrame(animateHeroStar);
+    }
+
     const researchDialog = document.getElementById('researchDialog');
     const researchDialogTitle = document.getElementById('researchDialogTitle');
     const researchDialogBody = document.getElementById('researchDialogBody');
@@ -333,8 +331,8 @@
       const animation = researchDialogBody.querySelector('.stellar-rv-animation');
       if (!animation) return;
 
+      const star = animation.querySelector('.stellar-star-svg');
       const spot = animation.querySelector('.stellar-spot');
-      const spotCircles = [...spot.querySelectorAll('circle')];
       const visibleStatus = animation.querySelector('.spot-visible-status');
       const hiddenStatus = animation.querySelector('.spot-hidden-status');
       const trace = animation.querySelector('.stellar-rv-trace');
@@ -373,14 +371,17 @@
         const phase = (elapsed % cycleDuration) / cycleDuration;
         const spotVisible = phase < .5;
         const crossing = spotVisible ? phase * 2 : 1;
-        const spotX = 92 + crossing * 236;
+        const spotAngle = -Math.PI / 2 + Math.PI * crossing;
+        const spotX = 210 + 118 * Math.sin(spotAngle);
+        const spotWidth = Math.max(.06, Math.cos(spotAngle));
         const rv = spotVisible ? -Math.sin(2 * Math.PI * crossing) : 0;
         const chartX = plotX + phase * plotWidth;
         const chartY = baseline - rv * amplitude;
         const deepY = baseline + rv * amplitude;
 
-        spotCircles.forEach((circle) => circle.setAttribute('cx', spotX.toFixed(2)));
+        spot.setAttribute('transform', `translate(${spotX.toFixed(2)} 170) scale(${spotWidth.toFixed(3)} 1) translate(-210 -170)`);
         spot.setAttribute('visibility', spotVisible ? 'visible' : 'hidden');
+        updateStellarGrid(star, phase);
         visibleStatus.setAttribute('visibility', spotVisible ? 'visible' : 'hidden');
         hiddenStatus.setAttribute('visibility', spotVisible ? 'hidden' : 'visible');
 
@@ -405,15 +406,26 @@
       stellarAnimationFrame = requestAnimationFrame(draw);
     }
 
+    function openResearchCard(trigger) {
+      const template = document.getElementById(trigger.dataset.template);
+      if (!template) return;
+
+      const projectTitle = trigger.closest('.project')?.querySelector('h3')?.textContent;
+      researchDialogTitle.textContent = trigger.dataset.title || projectTitle || '';
+      stopStellarAnimation();
+      researchDialogBody.replaceChildren(template.content.cloneNode(true));
+      if (!researchDialog.open) researchDialog.showModal();
+      researchDialog.querySelector('.research-dialog-close').focus();
+      startStellarAnimation();
+    }
+
     document.querySelectorAll('.project-trigger').forEach((trigger) => {
-      trigger.addEventListener('click', () => {
-        const template = document.getElementById(trigger.dataset.template);
-        researchDialogTitle.textContent = trigger.closest('.project').querySelector('h3').textContent;
-        researchDialogBody.replaceChildren(template.content.cloneNode(true));
-        researchDialog.showModal();
-        researchDialog.querySelector('.research-dialog-close').focus();
-        startStellarAnimation();
-      });
+      trigger.addEventListener('click', () => openResearchCard(trigger));
+    });
+
+    researchDialogBody.addEventListener('click', (event) => {
+      const trigger = event.target.closest('.research-inline-trigger');
+      if (trigger) openResearchCard(trigger);
     });
 
     researchDialog.addEventListener('click', (event) => {
@@ -487,13 +499,55 @@
 
     </div>
 
-    <div class="hero-art" aria-label="Abstract exoplanet illustration">
-        <div class="orbit">
-        <div class="planet"></div>
-        <div class="moon m1"></div>
-        <div class="moon m2"></div>
-        <div class="moon m3"></div>
-        </div>
+    <div class="hero-art">
+      <div class="hero-visual">
+      <svg class="stellar-hero-star" viewBox="0 0 420 300" role="img" aria-labelledby="heroStarTitle heroStarDesc">
+        <title id="heroStarTitle">Rotating spotted star</title>
+        <desc id="heroStarDesc">A spotted star with a surface gradient from blue-shifted on the left to red-shifted on the right.</desc>
+        <defs>
+          <linearGradient id="heroDopplerSurface" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#347fd0"/>
+            <stop offset="46%" stop-color="#81a9c5"/>
+            <stop offset="54%" stop-color="#d49a8c"/>
+            <stop offset="100%" stop-color="#c65159"/>
+          </linearGradient>
+          <radialGradient id="heroLimbDarkening">
+            <stop offset="62%" stop-color="#07111d" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#07111d" stop-opacity=".62"/>
+          </radialGradient>
+          <clipPath id="heroDiscClip"><circle cx="210" cy="170" r="118"/></clipPath>
+        </defs>
+        <circle cx="210" cy="170" r="118" fill="url(#heroDopplerSurface)"/>
+        <circle cx="210" cy="170" r="118" fill="url(#heroLimbDarkening)"/>
+        <g clip-path="url(#heroDiscClip)">
+          <g class="stellar-sphere-grid">
+            <path class="stellar-latitude" d="M99 130 Q210 115 321 130"/>
+            <line class="stellar-latitude" x1="92" y1="170" x2="328" y2="170"/>
+            <path class="stellar-latitude" d="M99 210 Q210 225 321 210"/>
+            <path class="stellar-longitude" d="M210 52V288"/>
+            <path class="stellar-longitude" d="M210 52V288"/>
+            <path class="stellar-longitude" d="M210 52V288"/>
+            <path class="stellar-longitude" d="M210 52V288"/>
+            <path class="stellar-longitude" d="M210 52V288"/>
+          </g>
+          <g class="hero-stellar-spot" visibility="hidden">
+            <circle cx="210" cy="170" r="19" fill="#422c39"/>
+            <circle cx="210" cy="170" r="11" fill="#171a29"/>
+            <circle cx="206" cy="166" r="3" fill="rgba(237,243,255,.18)"/>
+          </g>
+        </g>
+        <circle cx="210" cy="170" r="118" fill="none" stroke="rgba(237,243,255,.5)"/>
+      </svg>
+      <svg class="hero-rv-curve" viewBox="0 0 620 180" role="img" aria-labelledby="heroRvTitle heroRvDesc">
+        <title id="heroRvTitle">Radial velocity versus rotation phase</title>
+        <desc id="heroRvDesc">A live radial-velocity curve synchronized with the rotating star above.</desc>
+        <path class="hero-rv-axis" d="M75 26V128H585"/>
+        <path class="hero-rv-trace" d="M75 77"/>
+        <circle class="hero-rv-cursor" cx="75" cy="77" r="4"/>
+        <text class="hero-rv-axis-label" x="25" y="82" text-anchor="middle" transform="rotate(-90 25 82)">RV</text>
+        <text class="hero-rv-axis-label" x="330" y="166" text-anchor="middle">Rotation phase</text>
+      </svg>
+      </div>
     </div>
 
     </section>
@@ -561,10 +615,21 @@
       </dialog>
 
       <template id="research-rv-details">
-        <!-- Add a JPEG path to src and descriptive alt text when ready. -->
-        <img class="research-detail-image" alt="">
-        <!-- Add your detailed text here. -->
-        <div class="research-detail-text"></div>
+        <figure class="research-figure">
+          <img src="LBL.png" alt="Line-by-line radial-velocity extraction from a stellar spectrum">
+          <figcaption>Figure 1. Example of a region from the Barnard's Star template, with the LBL “lines” outlined by gray vertical lines. The color scheme is arbitrary and highlights the individual lines. Figure adapted from <a href="https://iopscience.iop.org/article/10.3847/1538-3881/ac7ce6" target="_blank" rel="noopener">Artigau et al. 2022</a>.</figcaption>
+        </figure>
+
+        <div class="stellar-rv-prose">
+          <p>To detect the motion of a star induced by orbiting planets, we measure the Doppler shift of its spectrum, which traces its radial velocity along the line of sight. However, planetary motion is not the only phenomenon that can alter stellar spectra. Stellar activity also introduces a variety of spectral distortions: magnetic fields can split spectral lines through the Zeeman effect, inhomogeneous and evolving photospheric structures can distort their profiles, and temperature variations can cause different lines to deepen or weaken. All these effects directly impact RV measurements and can significantly hamper the detection and characterisation of exoplanets, particularly those producing very faint signals.</p>
+          <p>Traditionally, RV extraction methods such as the Cross-Correlation Function (CCF) and template matching have relied on combining information from large portions of the spectrum to estimate a single RV value. More recently, <em>Line-By-Line</em> (LBL, <a href="https://iopscience.iop.org/article/10.3847/1538-3881/ac7ce6" target="_blank" rel="noopener">Artigau et al. 2022</a>) approaches have emerged as a particularly powerful alternative, especially for near-infrared observations. Rather than treating the spectrum as a whole, these methods extract RV measurements from individual spectral lines (Fig. 1), preserving the diversity of information contained in different parts of the spectrum. This provides much greater flexibility: individual lines can be selected, weighted or discarded according to their properties and behaviour, enabling improved handling of instrumental and telluric effects, as well as opening new possibilities for stellar activity mitigation. Ultimately, these approaches offer a promising path towards high-precision RV measurements and the detection of increasingly faint signals from low-mass exoplanets (see Section <button class="research-inline-trigger" type="button" data-template="research-activity-details" data-title="Active Low-Mass Stars">Active low-mass stars</button>).</p>
+          <p>During my PhD, I contributed to the development and improvement of these LBL techniques (<a href="https://iopscience.iop.org/article/10.3847/1538-3881/ac7ce6" target="_blank" rel="noopener">Artigau et al. 2022</a>, <a href="publications.html#artigau-2024">Artigau et al. 2024</a>), and implemented an LBL-based RV extraction method into the official SOPHIE data reduction pipeline, making this approach and its associated spectral information accessible to the wider community using this instrument (Fig. 2).</p>
+        </div>
+
+        <figure class="research-figure">
+          <img src="SOPHIE_LBL.png" alt="SOPHIE radial-velocity extraction with the line-by-line method">
+          <figcaption>Figure 2. SOPHIE-LBL master RV time series, constructed from LBL measurements of standard stars to monitor instrumental variations. Vertical grey lines indicate identified instrumental changes, while the red curve traces the instrumental drift and remaining unexplained variations.</figcaption>
+        </figure>
       </template>
 
       <template id="research-activity-details">
@@ -589,11 +654,20 @@
             <circle cx="210" cy="170" r="118" fill="url(#stellarDopplerSurface)"/>
             <circle cx="210" cy="170" r="118" fill="url(#stellarLimbDarkening)"/>
             <g clip-path="url(#stellarDiscClip)">
-              <ellipse cx="210" cy="170" rx="53" ry="118" fill="none" stroke="rgba(237,243,255,.12)"/>
+              <g class="stellar-sphere-grid">
+                <path class="stellar-latitude" d="M99 130 Q210 115 321 130"/>
+                <line class="stellar-latitude" x1="92" y1="170" x2="328" y2="170"/>
+                <path class="stellar-latitude" d="M99 210 Q210 225 321 210"/>
+                <path class="stellar-longitude" d="M210 52V288"/>
+                <path class="stellar-longitude" d="M210 52V288"/>
+                <path class="stellar-longitude" d="M210 52V288"/>
+                <path class="stellar-longitude" d="M210 52V288"/>
+                <path class="stellar-longitude" d="M210 52V288"/>
+              </g>
               <g class="stellar-spot" visibility="hidden">
-                <circle cx="92" cy="170" r="19" fill="#422c39"/>
-                <circle cx="92" cy="170" r="11" fill="#171a29"/>
-                <circle cx="88" cy="166" r="3" fill="rgba(237,243,255,.18)"/>
+                <circle cx="210" cy="170" r="19" fill="#422c39"/>
+                <circle cx="210" cy="170" r="11" fill="#171a29"/>
+                <circle cx="206" cy="166" r="3" fill="rgba(237,243,255,.18)"/>
               </g>
             </g>
             <circle cx="210" cy="170" r="118" fill="none" stroke="rgba(237,243,255,.5)"/>
@@ -625,7 +699,7 @@
           <p class="stellar-rv-animation-caption">Animation 1. Rotating starspot and corresponding radial-velocity signal.</p>
         </div>
           <div class="stellar-rv-prose">
-            <p>A stellar spot can have a direct impact on the radial velocity (RV) measured from a stellar spectrum. Depending on the star's properties and the spot configuration, this activity-induced signal can range from apparently random noise to a coherent periodic variation that closely mimics the signature of an orbiting exoplanet.</p>
+            <p>A stellar spot can have a direct impact on the radial velocity (RV) measured from a stellar spectrum. Depending on the star's properties and the spot configuration, this activity-induced signal can range from apparently random noise to a coherent periodic variation that closely mimics the signature of an orbiting exoplanet (<em>e.g.</em>, <a href="https://www.aanda.org/articles/aa/full_html/2023/06/aa45660-22/aa45660-22.html" target="_blank" rel="noopener">Carmona et al. 2023</a>).</p>
             <p>The commonly accepted explanation relies on the contrast between the spectrum of a cool spot and that of the surrounding photosphere. As a spot crosses the visible stellar surface, it locally reduces the contribution of the rotationally Doppler-shifted light emitted by the photosphere. In other words, it acts as a moving dark patch that selectively blocks part of the stellar spectrum. As illustrated in Animation 1, the spot successively suppresses light coming from the blueshifted and redshifted hemispheres of the rotating star, producing an apparent RV variation.</p>
             <div class="stellar-rv-middle">
               <div class="stellar-rv-comparison">
@@ -651,16 +725,42 @@
               <circle class="stellar-rv-deep-cursor" cx="76" cy="145" r="5"/>
               <text class="stellar-rv-label" x="326" y="306" text-anchor="middle">Rotation phase</text>
             </svg>
-            <figcaption>Animation 2. Opposite RV responses from shallower and deeper spot lines.</figcaption>
+            <figcaption>Animation 2. Opposite spot-induced RV signals extracted from families of lines with opposite temperature responses.</figcaption>
             </div>
-            <p>However, this interpretation implicitly relies on an important assumption: that spectral lines in cool spots are systematically shallower than their photospheric counterparts, and therefore carry less RV information. Using synthetic PHOENIX spectra, I showed in Larue et al. (2025) that this assumption does not hold for all spectral lines. This is particularly striking in the near-infrared (NIR), where nearly half of the spectral lines become deeper in the spot spectrum than in the unperturbed photosphere. For these lines, the increase in line depth as the temperature decreases is sufficiently strong to compensate for the lower continuum flux of the cooler region, resulting in a net gain in RV information.</p>
-            <p>This has a remarkable consequence: these spectral lines respond to stellar spots in the opposite way to what is traditionally expected, producing an RV signal with reversed polarity. This behaviour is illustrated in Animation 2. In Larue et al. (2025), I further demonstrated this effect observationally using SPIRou spectra of the highly active M dwarf EV Lac (see Fig. 1), providing the first observational evidence of this reversed response.</p>
+            <p>However, this interpretation implicitly relies on an important assumption: that spectral lines in cool spots are systematically shallower than their photospheric counterparts, and therefore carry less RV information. Using synthetic PHOENIX spectra, I showed in <a href="publications.html#evlac-publication">Larue et al. (2025)</a> that this assumption does not hold for all spectral lines. This is particularly striking in the near-infrared (NIR), where nearly half of the spectral lines become deeper in the spot spectrum than in the unperturbed photosphere. For these lines, the increase in line depth as the temperature decreases is sufficiently strong to compensate for the lower continuum flux of the cooler region, resulting in a net gain in RV information.</p>
+            <p>This has a remarkable consequence: these spectral lines respond to stellar spots in the opposite way to what is traditionally expected, producing an RV signal with reversed polarity. This behaviour is illustrated in Animation 2. In <a href="publications.html#evlac-publication">Larue et al. (2025)</a>, I further demonstrated this effect observationally using SPIRou spectra of the highly active M dwarf EV Lac (see Fig. 1), providing the first observational evidence of this reversed response.</p>
           </div>
-          <p>This discovery has important implications for the interpretation and mitigation of stellar activity in the NIR. Since a substantial fraction of the spectral lines can exhibit this reversed behaviour, treating the NIR spectrum as a homogeneous tracer of stellar activity may lead to an incomplete or even misleading interpretation of the underlying photospheric processes. Conversely, this diversity in line responses offers a new opportunity: by identifying and separating spectral lines according to their sensitivity to stellar temperature variations, it becomes possible to exploit their opposite RV responses to mitigate stellar activity while preserving the coherent Doppler signal induced by orbiting planets.</p>
+          <p>This discovery has important implications for the interpretation and mitigation of stellar activity in the NIR.
+            Since a substantial fraction of spectral lines can exhibit this reversed behaviour, their RV contributions can partially or even completely cancel out those of the other lines. This can cause the activity-induced RV signal to become strongly wavelength-dependent, or even nearly disappear in some spectral regions, resulting in pronounced RV chromaticity and potentially leading to an incomplete or misleading interpretation of the underlying photospheric processes. Conversely, this diversity in line responses offers a new opportunity: by identifying and separating spectral lines according to their sensitivity to stellar temperature variations, it becomes possible to exploit their opposite RV responses to mitigate stellar activity while preserving the coherent Doppler signal induced by orbiting planets (<a href="publications.html#evlac-publication">Larue et al. 2025</a>, <a href="publications.html#stefanov-2026">Stefanov et al. 2026</a>).</p>
         </div>
         <figure class="research-figure">
           <img src="EV_Lac_VALSE.png" alt="EV Lac radial velocity results from VALSE">
-          <figcaption>Figure 1.</figcaption>
+          <figcaption>Figure 1. RV activity signals of the very active M dwarf EV Lac, induced by two spots rotating in opposite phase. Observed with SPIRou, the signal in black is computed from spectral lines that get shallower in the spot as commonly accepted, while the yellow signal is computed with lines that get deeper in the spot (output of my code VALSE). Figure from <a href="publications.html#evlac-publication">Larue et al. (2025)</a>.</figcaption>
+        </figure>
+      </template>
+
+      <template id="research-spectrum-details">
+        <div class="research-figure-row">
+          <figure class="research-figure">
+            <img src="EV_Lac_chroma.png" alt="Simultaneous optical and near-infrared radial velocities for the active star EV Lac">
+            <figcaption>Figure 1. Chromaticity of the activity signal in EV Lac, comparing SOPHIE optical (in blue) and SPIRou near-infrared (in red) measurements. Figure from <a href="publications.html#evlac-publication">Larue et al. (2025)</a>.</figcaption>
+          </figure>
+          <figure class="research-figure">
+            <img src="GL581_activity.png" alt="Simultaneous optical and near-infrared radial velocities for Gl 581">
+            <figcaption>Figure 2. Activity signal measured for Gl 581, using HARPS optical (in blue) and NIRPS near-infrared (in red) measurements. The continuous lines represent the FENRIR multidimensional gaussian process model. Figure from <a href="publications.html#gl581-publication">Larue et al. (2026)</a>.</figcaption>
+          </figure>
+        </div>
+
+        <div class="stellar-rv-prose">
+          <p>Radial velocity signals induced by stellar activity can vary substantially across different portions of the spectrum, a phenomenon known as the <em>chromaticity of the activity signal</em>. The two figures above illustrate this effect by comparing simultaneous optical and near-infrared (NIR) RV measurements for a highly active M dwarf (Fig. 1) and a less active one (Fig. 2).</p>
+          <p>For highly active stars, the activity-induced RV signal appears significantly weaker in the NIR than in the optical. This has traditionally been attributed to the lower continuum flux of cool spots. However, as discussed in the section <button class="research-inline-trigger" type="button" data-template="research-activity-details" data-title="Active Low-Mass Stars">Active Low-mass Stars</button> and demonstrated in <a href="publications.html#evlac-publication">Larue et al. (2025)</a>, such extreme chromaticity actually arises from a more subtle mechanism: the partial self-cancellation of RV contributions from spectral lines with opposite temperature sensitivities.</p>
+          <p>In less active stars, however, the advantage of NIR observations appears less pronounced, suggesting that the effectiveness of NIR RV measurements as a means of mitigating stellar activity depends on the properties of the star and requires dedicated analysis techniques, as explored in <a href="publications.html#gl581-publication">Larue et al. (2026)</a>.</p>
+          <p>Beyond individual systems, only a limited number of stars have so far been investigated through simultaneous high-resolution optical and NIR spectroscopy. Nevertheless, these observations are beginning to reveal broader trends. Figure 3, for instance, illustrates a possible dependence of RV activity chromaticity on stellar rotation period. Further investigating these relationships across a larger sample could help identify the underlying physical processes responsible for the different chromaticity regimes, ultimately providing a more comprehensive understanding of how stellar activity affects RV measurements across the spectrum.</p>
+        </div>
+
+        <figure class="research-figure">
+          <img src="chromas_conclu.png" alt="Chromaticity of stellar activity versus stellar rotation period">
+          <figcaption>Figure 3. Dependence of RV activity chromaticity on stellar rotation period. Figure from <a href="publications.html#gl581-publication">Larue et al. (2026)</a>.</figcaption>
         </figure>
       </template>
 
@@ -685,18 +785,18 @@
         <span data-fr>Spectrographes haute résolution</span>
       </h3>
       <p>
-        <span data-en>Simultaneous optical and near-infrared observing campaigns using SOPHIE and SPIRou, HARPS and NIRPS.</span>
+        <span data-en>Astronomer in charge on simultaneous optical and near-infrared observing campaigns using NIRPS and HARPS, SPIRou and SOPHIE.</span>
         <span data-fr>Campagnes d'observation simultanées dans le visible et le proche infrarouge avec SOPHIE et SPIRou, HARPS et NIRPS.</span>
       </p>
     </article>
 
     <article class="card">
       <div class="number">
-        02 / <span data-en>TOOLS</span><span data-fr>OUTILS</span>
+        02 / <span data-en>DATA EXTRACTION</span><span data-fr>EXTRACTION DE DONNÉES</span>
       </div>
       <h3>
-        <span data-en>Radial velocity extraction</span>
-        <span data-fr>Extraction des vitesses radiales</span>
+        <span data-en>High Precision Radial Velocities</span>
+        <span data-fr>Vitesses Radiales de Haute Précision</span>
       </h3>
       <p>
         <span data-en>Implementation of line-by-line (LBL) approaches and automated pipelines for high-precision radial velocity extraction.</span>
@@ -713,7 +813,7 @@
         <span data-fr>Activité stellaire</span>
       </h3>
       <p>
-        <span data-en>Modelling stellar activity signals (Gaussian Processes, FENRIR), Bayesian inference (MCMC, nested sampling), and optimisation techniques (genetic algorithms). Development of new physically motivated spectral line-selection strategies.</span>
+        <span data-en>Modelling stellar activity signals (multi-dimensional gaussian processes), Bayesian inference (MCMC, nested sampling), and optimisation techniques (genetic algorithms). Development of new physically motivated spectral line-selection strategies.</span>
         <span data-fr>Modélisation des signaux d'activité stellaire (processus gaussiens, FENRIR), inférence bayésienne (MCMC, échantillonnage emboîté) et techniques d'optimisation (algorithmes génétiques). Développement de nouvelles stratégies de sélection de raies spectrales fondées sur des modèles physiques.</span>
       </p>
     </article>

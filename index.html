@@ -253,6 +253,28 @@
     .research-dialog h2{margin:0 0 24px;font-size:1.55rem;line-height:1.4}
     .research-detail-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:6px;background:rgba(8,13,25,.65)}
     .research-detail-text{min-height:140px;margin-top:24px;color:#c4cee0}
+    .stellar-rv-prose{color:#c4cee0;font-size:.92rem;line-height:1.7;text-align:justify}
+    .stellar-rv-prose p{margin:0 0 14px;text-indent:1.25em}
+    .stellar-rv-middle{display:flow-root}
+    .research-figure{margin:0 0 24px}
+    .research-figure img{display:block;width:100%;max-width:720px;height:auto;min-height:180px;max-height:72vh;margin-inline:auto;aspect-ratio:16/9;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:rgba(8,13,25,.65)}
+    .research-figure figcaption,.stellar-rv-animation-caption,.stellar-rv-comparison figcaption{margin-top:8px;color:var(--muted);font-size:.82rem}
+    .stellar-rv-animation{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);align-items:center;gap:20px;margin:12px 0 26px;padding:18px;border:1px solid var(--line);border-radius:8px;background:#0b1424}
+    .stellar-rv-animation svg{display:block;width:100%;height:auto}
+    .stellar-rv-animation-caption{grid-column:1/-1;margin:0}
+    .stellar-rv-label{fill:#a8b6ce;font:600 14px Inter,"Segoe UI",sans-serif;letter-spacing:1px}
+    .stellar-rv-title{fill:#edf3ff;font:700 16px Inter,"Segoe UI",sans-serif;letter-spacing:.5px}
+    .stellar-rv-grid{stroke:rgba(190,211,245,.13);stroke-width:1}
+    .stellar-rv-axis{stroke:rgba(190,211,245,.38);stroke-width:1}
+    .stellar-rv-trace{fill:none;stroke:#8bd7ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .stellar-rv-cursor{fill:#8bd7ff;stroke:#0b1424;stroke-width:2}
+    .stellar-rv-status{fill:#8bd7ff;font:700 12px Inter,"Segoe UI",sans-serif;letter-spacing:1.2px}
+    .stellar-rv-comparison{float:right;width:48%;margin:0 0 18px 24px;padding:14px;border:1px solid var(--line);border-radius:8px;background:#0b1424}
+    .stellar-rv-comparison svg{display:block;width:100%;height:auto}
+    .stellar-rv-deep-trace{fill:none;stroke:var(--warm);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .stellar-rv-deep-cursor{fill:var(--warm);stroke:#0b1424;stroke-width:2}
+    .stellar-rv-legend-shallow{stroke:#8bd7ff;stroke-width:3}
+    .stellar-rv-legend-deep{stroke:var(--warm);stroke-width:3}
     .timeline{border-left:1px solid rgba(139,215,255,.35);margin-left:8px;padding-left:28px}
     .item{position:relative;padding:0 0 30px}
     .item:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--accent);left:-33px;top:8px;box-shadow:0 0 0 5px var(--bg)}
@@ -272,6 +294,8 @@
             .links{gap:13px}
             .links a{font-size:.78rem}
             .brand{font-size:.82rem}
+          .stellar-rv-animation{grid-template-columns:1fr;gap:8px}
+            .stellar-rv-comparison{float:none;width:100%;margin:16px 0 22px}
         }
         @media(max-width:800px){
             .hero{grid-template-columns:1fr;padding-top:65px;gap:20px}.hero-art{min-height:310px}.orbit{width:300px}
@@ -296,6 +320,90 @@
     const researchDialog = document.getElementById('researchDialog');
     const researchDialogTitle = document.getElementById('researchDialogTitle');
     const researchDialogBody = document.getElementById('researchDialogBody');
+    let stellarAnimationFrame = null;
+
+    function stopStellarAnimation() {
+      if (stellarAnimationFrame !== null) {
+        cancelAnimationFrame(stellarAnimationFrame);
+        stellarAnimationFrame = null;
+      }
+    }
+
+    function startStellarAnimation() {
+      const animation = researchDialogBody.querySelector('.stellar-rv-animation');
+      if (!animation) return;
+
+      const spot = animation.querySelector('.stellar-spot');
+      const spotCircles = [...spot.querySelectorAll('circle')];
+      const visibleStatus = animation.querySelector('.spot-visible-status');
+      const hiddenStatus = animation.querySelector('.spot-hidden-status');
+      const trace = animation.querySelector('.stellar-rv-trace');
+      const cursor = animation.querySelector('.stellar-rv-cursor');
+      const comparison = researchDialogBody.querySelector('.stellar-rv-comparison');
+      const shallowTrace = comparison.querySelector('.stellar-rv-shallow-trace');
+      const deepTrace = comparison.querySelector('.stellar-rv-deep-trace');
+      const shallowCursor = comparison.querySelector('.stellar-rv-shallow-cursor');
+      const deepCursor = comparison.querySelector('.stellar-rv-deep-cursor');
+      const plotX = 76;
+      const plotWidth = 500;
+      const baseline = 145;
+      const amplitude = 105;
+      const cycleDuration = 9000;
+      const startedAt = performance.now();
+      let currentCycle = -1;
+      let points = [];
+      let shallowPoints = [];
+      let deepPoints = [];
+
+      function draw(timestamp) {
+        if (!researchDialog.open || !animation.isConnected) {
+          stellarAnimationFrame = null;
+          return;
+        }
+
+        const elapsed = timestamp - startedAt;
+        const cycle = Math.floor(elapsed / cycleDuration);
+        if (cycle !== currentCycle || !points.length) {
+          currentCycle = cycle;
+          points = [[plotX, baseline]];
+          shallowPoints = [[plotX, baseline]];
+          deepPoints = [[plotX, baseline]];
+        }
+
+        const phase = (elapsed % cycleDuration) / cycleDuration;
+        const spotVisible = phase < .5;
+        const crossing = spotVisible ? phase * 2 : 1;
+        const spotX = 92 + crossing * 236;
+        const rv = spotVisible ? -Math.sin(2 * Math.PI * crossing) : 0;
+        const chartX = plotX + phase * plotWidth;
+        const chartY = baseline - rv * amplitude;
+        const deepY = baseline + rv * amplitude;
+
+        spotCircles.forEach((circle) => circle.setAttribute('cx', spotX.toFixed(2)));
+        spot.setAttribute('visibility', spotVisible ? 'visible' : 'hidden');
+        visibleStatus.setAttribute('visibility', spotVisible ? 'visible' : 'hidden');
+        hiddenStatus.setAttribute('visibility', spotVisible ? 'hidden' : 'visible');
+
+        if (chartX > points[points.length - 1][0]) points.push([chartX, chartY]);
+        trace.setAttribute('d', points.map((point, index) => `${index ? 'L' : 'M'}${point[0].toFixed(2)} ${point[1].toFixed(2)}`).join(' '));
+        cursor.setAttribute('cx', chartX.toFixed(2));
+        cursor.setAttribute('cy', chartY.toFixed(2));
+        if (chartX > shallowPoints[shallowPoints.length - 1][0]) {
+          shallowPoints.push([chartX, chartY]);
+          deepPoints.push([chartX, deepY]);
+        }
+        const pathData = (series) => series.map((point, index) => `${index ? 'L' : 'M'}${point[0].toFixed(2)} ${point[1].toFixed(2)}`).join(' ');
+        shallowTrace.setAttribute('d', pathData(shallowPoints));
+        deepTrace.setAttribute('d', pathData(deepPoints));
+        shallowCursor.setAttribute('cx', chartX.toFixed(2));
+        shallowCursor.setAttribute('cy', chartY.toFixed(2));
+        deepCursor.setAttribute('cx', chartX.toFixed(2));
+        deepCursor.setAttribute('cy', deepY.toFixed(2));
+        stellarAnimationFrame = requestAnimationFrame(draw);
+      }
+
+      stellarAnimationFrame = requestAnimationFrame(draw);
+    }
 
     document.querySelectorAll('.project-trigger').forEach((trigger) => {
       trigger.addEventListener('click', () => {
@@ -304,6 +412,7 @@
         researchDialogBody.replaceChildren(template.content.cloneNode(true));
         researchDialog.showModal();
         researchDialog.querySelector('.research-dialog-close').focus();
+        startStellarAnimation();
       });
     });
 
@@ -312,6 +421,7 @@
         researchDialog.close();
       }
     });
+    researchDialog.addEventListener('close', stopStellarAnimation);
   });
 </script>
 
@@ -458,17 +568,100 @@
       </template>
 
       <template id="research-activity-details">
-        <!-- Add a JPEG path to src and descriptive alt text when ready. -->
-        <img class="research-detail-image" alt="">
-        <!-- Add your detailed text here. -->
-        <div class="research-detail-text"></div>
-      </template>
-
-      <template id="research-spectrum-details">
-        <!-- Add a JPEG path to src and descriptive alt text when ready. -->
-        <img class="research-detail-image" alt="">
-        <!-- Add your detailed text here. -->
-        <div class="research-detail-text"></div>
+        <div class="stellar-rv-animation">
+          <svg class="stellar-star-svg" viewBox="0 0 420 365" role="img" aria-labelledby="stellarSurfaceTitle stellarSurfaceDesc">
+            <title id="stellarSurfaceTitle">Rotating spotted star</title>
+            <desc id="stellarSurfaceDesc">A dark starspot crosses the equator from the blue-shifted side to the red-shifted side, then disappears behind the star.</desc>
+            <defs>
+              <linearGradient id="stellarDopplerSurface" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#347fd0"/>
+                <stop offset="46%" stop-color="#81a9c5"/>
+                <stop offset="54%" stop-color="#d49a8c"/>
+                <stop offset="100%" stop-color="#c65159"/>
+              </linearGradient>
+              <radialGradient id="stellarLimbDarkening">
+                <stop offset="62%" stop-color="#07111d" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#07111d" stop-opacity=".62"/>
+              </radialGradient>
+              <clipPath id="stellarDiscClip"><circle cx="210" cy="170" r="118"/></clipPath>
+            </defs>
+            <text class="stellar-rv-title" x="210" y="28" text-anchor="middle">ROTATING STAR</text>
+            <circle cx="210" cy="170" r="118" fill="url(#stellarDopplerSurface)"/>
+            <circle cx="210" cy="170" r="118" fill="url(#stellarLimbDarkening)"/>
+            <g clip-path="url(#stellarDiscClip)">
+              <ellipse cx="210" cy="170" rx="53" ry="118" fill="none" stroke="rgba(237,243,255,.12)"/>
+              <g class="stellar-spot" visibility="hidden">
+                <circle cx="92" cy="170" r="19" fill="#422c39"/>
+                <circle cx="92" cy="170" r="11" fill="#171a29"/>
+                <circle cx="88" cy="166" r="3" fill="rgba(237,243,255,.18)"/>
+              </g>
+            </g>
+            <circle cx="210" cy="170" r="118" fill="none" stroke="rgba(237,243,255,.5)"/>
+            <g class="spot-visible-status">
+              <text class="stellar-rv-status" x="210" y="318" text-anchor="middle"><tspan data-en>SPOT CROSSING VISIBLE SURFACE</tspan><tspan data-fr>TACHE SUR LA FACE VISIBLE</tspan></text>
+            </g>
+            <g class="spot-hidden-status" visibility="hidden">
+              <text class="stellar-rv-status" x="210" y="318" text-anchor="middle"><tspan data-en>SPOT BEHIND STAR</tspan><tspan data-fr>TACHE DERRIÈRE L’ÉTOILE</tspan></text>
+            </g>
+            <text class="stellar-rv-label" x="91" y="348" text-anchor="middle"><tspan data-en>APPROACHING · BLUE</tspan><tspan data-fr>APPROCHE · BLEU</tspan></text>
+            <text class="stellar-rv-label" x="329" y="348" text-anchor="middle"><tspan data-en>RECEDING · RED</tspan><tspan data-fr>ÉLOIGNEMENT · ROUGE</tspan></text>
+          </svg>
+          <svg class="stellar-chart-svg" viewBox="0 0 620 365" role="img" aria-labelledby="stellarCurveTitle stellarCurveDesc">
+            <title id="stellarCurveTitle">Live radial velocity curve</title>
+            <desc id="stellarCurveDesc">The radial velocity starts at zero, dips negative as the spot approaches on the blue side, passes through zero, rises positive on the red side, then returns smoothly to zero and stays flat while the spot is behind the star.</desc>
+            <text class="stellar-rv-title" x="76" y="28">RADIAL VELOCITY</text>
+            <line class="stellar-rv-grid" x1="76" y1="40" x2="576" y2="40"/>
+            <line class="stellar-rv-grid" x1="76" y1="145" x2="576" y2="145"/>
+            <line class="stellar-rv-grid" x1="76" y1="250" x2="576" y2="250"/>
+            <line class="stellar-rv-axis" x1="76" y1="40" x2="76" y2="266"/>
+            <text class="stellar-rv-label" x="62" y="45" text-anchor="end">+ΔV</text>
+            <text class="stellar-rv-label" x="62" y="150" text-anchor="end">0</text>
+            <text class="stellar-rv-label" x="62" y="255" text-anchor="end">−ΔV</text>
+            <line class="stellar-rv-axis" x1="76" y1="266" x2="576" y2="266"/>
+            <path class="stellar-rv-trace" d="M76 145"/>
+            <circle class="stellar-rv-cursor" cx="76" cy="145" r="5"/>
+            <text class="stellar-rv-label" x="326" y="316" text-anchor="middle">Rotation phase</text>
+          </svg>
+          <p class="stellar-rv-animation-caption">Animation 1. Rotating starspot and corresponding radial-velocity signal.</p>
+        </div>
+          <div class="stellar-rv-prose">
+            <p>A stellar spot can have a direct impact on the radial velocity (RV) measured from a stellar spectrum. Depending on the star's properties and the spot configuration, this activity-induced signal can range from apparently random noise to a coherent periodic variation that closely mimics the signature of an orbiting exoplanet.</p>
+            <p>The commonly accepted explanation relies on the contrast between the spectrum of a cool spot and that of the surrounding photosphere. As a spot crosses the visible stellar surface, it locally reduces the contribution of the rotationally Doppler-shifted light emitted by the photosphere. In other words, it acts as a moving dark patch that selectively blocks part of the stellar spectrum. As illustrated in Animation 1, the spot successively suppresses light coming from the blueshifted and redshifted hemispheres of the rotating star, producing an apparent RV variation.</p>
+            <div class="stellar-rv-middle">
+              <div class="stellar-rv-comparison">
+            <svg class="stellar-comparison-chart" viewBox="0 0 620 365" role="img" aria-labelledby="stellarComparisonTitle stellarComparisonDesc">
+              <title id="stellarComparisonTitle">Live comparison of shallow-line and deep-line radial velocity curves</title>
+              <desc id="stellarComparisonDesc">Two synchronized radial-velocity signals: shallower spot lines in blue and deeper spot lines in yellow, with the deeper signal opposite in sign.</desc>
+              <text class="stellar-rv-title" x="76" y="28">RADIAL VELOCITY</text>
+              <line class="stellar-rv-legend-shallow" x1="270" y1="5" x2="280" y2="5"/>
+              <text class="stellar-rv-label" x="285" y="10">spot lines shallower than photosphere ones</text>
+              <line class="stellar-rv-legend-deep" x1="270" y1="25" x2="280" y2="25"/>
+              <text class="stellar-rv-label" x="295" y="30">spot lines deeper than photosphere ones</text>
+              <line class="stellar-rv-grid" x1="76" y1="40" x2="576" y2="40"/>
+              <line class="stellar-rv-grid" x1="76" y1="145" x2="576" y2="145"/>
+              <line class="stellar-rv-grid" x1="76" y1="250" x2="576" y2="250"/>
+              <line class="stellar-rv-axis" x1="76" y1="40" x2="76" y2="266"/>
+              <text class="stellar-rv-label" x="62" y="45" text-anchor="end">+ΔV</text>
+              <text class="stellar-rv-label" x="62" y="150" text-anchor="end">0</text>
+              <text class="stellar-rv-label" x="62" y="255" text-anchor="end">−ΔV</text>
+              <line class="stellar-rv-axis" x1="76" y1="266" x2="576" y2="266"/>
+              <path class="stellar-rv-shallow-trace stellar-rv-trace" d="M76 145"/>
+              <path class="stellar-rv-deep-trace" d="M76 145"/>
+              <circle class="stellar-rv-shallow-cursor stellar-rv-cursor" cx="76" cy="145" r="5"/>
+              <circle class="stellar-rv-deep-cursor" cx="76" cy="145" r="5"/>
+              <text class="stellar-rv-label" x="326" y="306" text-anchor="middle">Rotation phase</text>
+            </svg>
+            <figcaption>Animation 2. Opposite RV responses from shallower and deeper spot lines.</figcaption>
+            </div>
+            <p>However, this interpretation implicitly relies on an important assumption: that spectral lines in cool spots are systematically shallower than their photospheric counterparts, and therefore carry less RV information. Using synthetic PHOENIX spectra, I showed in Larue et al. (2025) that this assumption does not hold for all spectral lines. This is particularly striking in the near-infrared (NIR), where nearly half of the spectral lines become deeper in the spot spectrum than in the unperturbed photosphere. For these lines, the increase in line depth as the temperature decreases is sufficiently strong to compensate for the lower continuum flux of the cooler region, resulting in a net gain in RV information.</p>
+            <p>This has a remarkable consequence: these spectral lines respond to stellar spots in the opposite way to what is traditionally expected, producing an RV signal with reversed polarity. This behaviour is illustrated in Animation 2. In Larue et al. (2025), I further demonstrated this effect observationally using SPIRou spectra of the highly active M dwarf EV Lac (see Fig. 1), providing the first observational evidence of this reversed response.</p>
+          </div>
+          <p>This discovery has important implications for the interpretation and mitigation of stellar activity in the NIR. Since a substantial fraction of the spectral lines can exhibit this reversed behaviour, treating the NIR spectrum as a homogeneous tracer of stellar activity may lead to an incomplete or even misleading interpretation of the underlying photospheric processes. Conversely, this diversity in line responses offers a new opportunity: by identifying and separating spectral lines according to their sensitivity to stellar temperature variations, it becomes possible to exploit their opposite RV responses to mitigate stellar activity while preserving the coherent Doppler signal induced by orbiting planets.</p>
+        </div>
+        <figure class="research-figure">
+          <img src="EV_Lac_VALSE.png" alt="EV Lac radial velocity results from VALSE">
+          <figcaption>Figure 1.</figcaption>
+        </figure>
       </template>
 
 
